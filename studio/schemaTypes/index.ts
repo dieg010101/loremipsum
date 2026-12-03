@@ -6,6 +6,7 @@ import {journalEntry} from './journalEntry'
 import {aboutPage, privacyPage} from './pages'
 import {homePage} from './homePage'
 import {siteSettings} from './siteSettings'
+import {passwordPage} from './passwordPage'
 
 export const schemaTypes = [
   richText,
@@ -20,4 +21,5 @@ export const schemaTypes = [
   aboutPage,
   privacyPage,
   siteSettings,
+  passwordPage,
 ]

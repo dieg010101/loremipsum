@@ -9,9 +9,18 @@
 		/** what the sign-up is for, sent with it: "newsletter" or "exhibition-15". */
 		tag?: string;
 		id?: string;
+		/** the button, and what it says while it sends. */
+		button?: string;
+		sending?: string;
 	};
 
-	let { label = 'newsletter:', tag = 'newsletter', id = 'newsletter' }: Props = $props();
+	let {
+		label = 'newsletter:',
+		tag = 'newsletter',
+		id = 'newsletter',
+		button = 'subscribe',
+		sending = 'subscribing…'
+	}: Props = $props();
 
 	type Status = 'idle' | 'sending' | 'done' | 'already' | 'invalid' | 'failed';
 	const ANSWERS: Status[] = ['done', 'already', 'invalid', 'failed'];
@@ -96,7 +105,7 @@
 			}}
 		/>
 		<button class="button newsletter__button" type="submit"
-			>{status === 'sending' ? 'subscribing…' : 'subscribe'}</button
+			>{status === 'sending' ? sending : button}</button
 		>
 	</span>
 	<input type="hidden" name="tag" value={tag} />

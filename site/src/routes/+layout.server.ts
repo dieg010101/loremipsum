@@ -5,8 +5,24 @@ import { content } from '$lib/server/content';
 import { dayStatus, nextLabel, timeline } from '$lib/format';
 import type { LayoutServerLoad } from './$types';
 
-export const load: LayoutServerLoad = async ({ locals }) => {
+/** the password page's own pages: no header, no footer, and nothing about exhibitions. */
+const BARE_ROUTES = new Set(['/closed', '/enter']);
+
+export const load: LayoutServerLoad = async ({ locals, route }) => {
 	const source = content();
+	if (route.id && BARE_ROUTES.has(route.id))
+		return {
+			settings: await source.settings(),
+			lang: locals.lang,
+			now: source.now().toISOString(),
+			showing: null,
+			updated: undefined,
+			turnstile: null,
+			preview: null,
+			gate: locals.gate,
+			bare: true
+		};
+
 	const now = source.now();
 	const [settings, exhibitions, updated] = await Promise.all([
 		source.settings(),
@@ -29,6 +45,8 @@ export const load: LayoutServerLoad = async ({ locals }) => {
 			: null,
 		updated,
 		turnstile: env.PUBLIC_TURNSTILE_SITE_KEY || null,
+		gate: locals.gate,
+		bare: false,
 		preview: locals.preview
 			? {
 					asOf: locals.preview.asOf,

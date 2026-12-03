@@ -1,0 +1,85 @@
+/* what goes on the password page's card: one blank line under the statement, then the
+   links, or a field and a button in their place. */
+@layer components {
+	.gate-tell,
+	.gate-enter {
+		margin-top: 19.5px;
+		width: 100%;
+	}
+	.gate-tell summary {
+		display: inline;
+		list-style: none;
+		color: var(--link);
+		text-decoration: underline;
+		text-decoration-thickness: from-font;
+		cursor: pointer;
+	}
+	.gate-tell summary::-webkit-details-marker {
+		display: none;
+	}
+	.gate-tell[open] summary {
+		display: none;
+	}
+
+	/* the newsletter form, made small enough for the card: label, field, button on one
+	   line, the answer under them. */
+	.gate-tell .newsletter {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 0 6px;
+	}
+	.gate-tell .newsletter__label {
+		min-width: 0;
+		margin: 0;
+	}
+	.gate-tell .newsletter__row,
+	.gate-row {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 6px;
+	}
+	.gate-tell .newsletter__field,
+	.gate-field {
+		width: 150px;
+		height: 22px;
+		margin: 0;
+		font-size: 13px;
+	}
+	.gate-tell .newsletter__button {
+		margin: 0;
+	}
+	.gate .button {
+		font-size: 13px;
+	}
+	.gate-tell .newsletter__message,
+	.gate-message {
+		flex-basis: 100%;
+		margin-top: 6px;
+		min-height: 19.5px;
+	}
+	.gate-tell .newsletter__message:empty {
+		display: block;
+	}
+
+	/* the way in: there, but quiet. */
+	.gate-quiet,
+	.gate-quiet:visited {
+		color: var(--black);
+		text-decoration: none;
+	}
+	.gate-quiet:hover {
+		text-decoration: underline;
+	}
+
+	/* phones zoom into any field set smaller than 16px. */
+	@media (pointer: coarse) {
+		.gate-tell .newsletter__field,
+		.gate-field {
+			font-size: 16px;
+			height: 28px;
+		}
+	}
+}

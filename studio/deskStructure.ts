@@ -1,13 +1,14 @@
-import {CalendarIcon, CogIcon, DocumentTextIcon, HomeIcon, ImageIcon} from '@sanity/icons'
+import {CalendarIcon, CogIcon, DocumentTextIcon, HomeIcon, ImageIcon, LockIcon} from '@sanity/icons'
 import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 
 // one of each, at a fixed id the site asks for.
-export const singletonTypes = new Set(['siteSettings', 'homePage', 'aboutPage', 'privacyPage'])
+export const singletonTypes = new Set(['siteSettings', 'homePage', 'aboutPage', 'privacyPage', 'passwordPage'])
 
 const API = '2025-02-19'
 
-const singleton = (S: StructureBuilder, type: string, title: string, icon?: typeof HomeIcon) =>
-  S.listItem().title(title).icon(icon).schemaType(type).child(S.editor().id(type).schemaType(type).documentId(type))
+// id: where it's kept, if not at its type's name (the password page is private, at "secret.").
+const singleton = (S: StructureBuilder, type: string, title: string, icon?: typeof HomeIcon, id = type) =>
+  S.listItem().title(title).icon(icon).schemaType(type).child(S.editor().id(type).schemaType(type).documentId(id))
 
 /** a list of exhibitions, newest opening first. */
 const exhibitions = (S: StructureBuilder, title: string, filter: string) =>
@@ -96,6 +97,8 @@ const deskStructure: StructureResolver = (S) =>
       singleton(S, 'privacyPage', 'Privacy', DocumentTextIcon),
       S.divider(),
       singleton(S, 'siteSettings', 'Site settings (footer, webstore, letters, contact)', CogIcon),
+      // the switch for "not open yet", and its password.
+      singleton(S, 'passwordPage', 'Password page (closed until it opens)', LockIcon, 'secret.passwordPage'),
     ])
 
 export default deskStructure

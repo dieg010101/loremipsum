@@ -8,6 +8,7 @@
 	import Offline from '$lib/components/Offline.svelte';
 	import PreviewBar from '$lib/components/PreviewBar.svelte';
 	import LoadingBar from '$lib/components/LoadingBar.svelte';
+	import GateBar from '$lib/components/GateBar.svelte';
 	import { isShortcut, keys } from '$lib/keys.svelte';
 	import { onMount } from 'svelte';
 	import { jsonld, whole } from '$lib/seo';
@@ -67,12 +68,18 @@
 	{#if page.data.schema}{@html jsonld(page.data.schema)}{/if}
 </svelte:head>
 
-<a class="visually-hidden skip" href="#main">skip to the page</a>
-<Header />
-<main id="main" class="page" tabindex="-1">
+{#if page.data.bare}
+	<!-- the password page: only the card. -->
 	{@render children()}
-</main>
-<Footer />
-<Offline />
-<LoadingBar />
-{#if page.data.preview}<PreviewBar preview={page.data.preview} />{/if}
+{:else}
+	<a class="visually-hidden skip" href="#main">skip to the page</a>
+	<Header />
+	<main id="main" class="page" tabindex="-1">
+		{@render children()}
+	</main>
+	<Footer />
+	<Offline />
+	<LoadingBar />
+	{#if page.data.preview}<PreviewBar preview={page.data.preview} />
+	{:else if page.data.gate?.inside}<GateBar />{/if}
+{/if}

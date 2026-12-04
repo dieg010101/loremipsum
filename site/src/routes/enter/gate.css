@@ -7,7 +7,7 @@
 		text-align: left;
 	}
 	.gate-letter p + p {
-		margin-top: 19.5px;
+		margin-top: 1.5em;
 	}
 	.gate-letter ~ .gate-tell {
 		text-align: left;
@@ -19,7 +19,7 @@
 
 	.gate-tell,
 	.gate-enter {
-		margin-top: 19.5px;
+		margin-top: 1.5em;
 		width: 100%;
 	}
 	.gate-tell summary {
@@ -44,7 +44,7 @@
 		flex-wrap: wrap;
 		justify-content: center;
 		align-items: center;
-		gap: 0 6px;
+		gap: 0 0.5em;
 	}
 	.gate-tell .newsletter__label {
 		min-width: 0;
@@ -55,26 +55,26 @@
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		gap: 6px;
+		gap: 0.5em;
 	}
 	.gate-tell .newsletter__field,
 	.gate-field {
-		width: 150px;
-		height: 22px;
+		width: 11.5em;
+		height: 1.7em;
 		margin: 0;
-		font-size: 13px;
+		font-size: 1em;
 	}
 	.gate-tell .newsletter__button {
 		margin: 0;
 	}
 	.gate .button {
-		font-size: 13px;
+		font-size: 1em;
 	}
 	.gate-tell .newsletter__message,
 	.gate-message {
 		flex-basis: 100%;
-		margin-top: 6px;
-		min-height: 19.5px;
+		margin-top: 0.5em;
+		min-height: 1.5em;
 	}
 	.gate-tell .newsletter__message:empty {
 		display: block;
@@ -94,8 +94,8 @@
 	@media (pointer: coarse) {
 		.gate-tell .newsletter__field,
 		.gate-field {
-			font-size: 16px;
-			height: 28px;
+			font-size: max(16px, 1em);
+			height: 1.75em;
 		}
 	}
 }

@@ -1,10 +1,11 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	// the password page (figma, section O, "R3"): the bow, its two dotted cords and the
-	// hairline card they hold, one 1-bit picture per composition. the card is drawn
-	// taller than in the figma (80 and 96 rows of its middle repeated) to hold the letter. the words on the card
-	// are real text laid over the picture's card, so they can be read, copied and linked.
+	// the password page, drawn like the instagram post: the bow, two dotted cords (shortened
+	// from figma's R3) and the hairline card they hold, as one 1-bit picture. the card is a
+	// little taller than R3's so "tell me when it opens" fits under the letter. the words on
+	// the card are real text laid over it. everything (picture, type, spacing) is measured in
+	// the picture's own pixels times --s, so the card keeps its proportions at every size.
 	let { children, corner }: { children: Snippet; corner?: Snippet } = $props();
 </script>
 
@@ -12,16 +13,13 @@
 	<p class="gate__wordmark">lorem ipsum</p>
 
 	<div class="gate__art">
-		<picture>
-			<source media="(max-width: 759px)" srcset="/closed/card-mobile.png" width="336" height="560" />
-			<img
-				class="gate__picture"
-				src="/closed/card-desktop.png"
-				width="506"
-				height="660"
-				alt="a ribbon tied in a bow, with a card hanging from it on two dotted cords."
-			/>
-		</picture>
+		<img
+			class="gate__picture"
+			src="/closed/card.png"
+			width="336"
+			height="456"
+			alt="a ribbon tied in a bow, with a card hanging from it on two dotted cords."
+		/>
 		<div class="gate__card">
 			{@render children()}
 		</div>
@@ -31,15 +29,9 @@
 </div>
 
 <style>
-	/* the figma frames: desktop 1440×900, mobile 390×844, white, helvetica 13/150%. */
 	.gate {
-		--art-w: 506px;
-		--art-h: 660px;
-		/* the card inside the picture, in its pixels. */
-		--card-x: 82;
-		--card-y: 360;
-		--card-w: 345;
-		--card-h: 285;
+		/* the picture is 336×456; its card is the box at 7,200, 317×241. */
+		--s: 1;
 		--drop: 0.4; /* how much of the spare height sits above the bow */
 
 		position: relative;
@@ -52,7 +44,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		padding: max(48px, calc((100svh - var(--art-h)) * var(--drop))) var(--margin) 56px;
+		padding: max(48px, calc((100svh - 456px * var(--s)) * var(--drop))) var(--margin) 64px;
 	}
 
 	.gate__wordmark {
@@ -64,7 +56,10 @@
 
 	.gate__art {
 		position: relative;
-		width: min(var(--art-w), 100%);
+		width: calc(336px * var(--s));
+		max-width: 100%;
+		/* the card's type grows with the picture. */
+		font-size: calc(13px * var(--s));
 	}
 	.gate__picture {
 		display: block;
@@ -77,17 +72,16 @@
 
 	.gate__card {
 		position: absolute;
-		left: calc(var(--card-x) / 506 * 100%);
-		top: calc(var(--card-y) / 660 * 100%);
-		width: calc(var(--card-w) / 506 * 100%);
-		height: calc(var(--card-h) / 660 * 100%);
+		left: calc(7 / 336 * 100%);
+		top: calc(200 / 456 * 100%);
+		width: calc(317 / 336 * 100%);
+		height: calc(241 / 456 * 100%);
 		display: flex;
 		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		/* clear of the grommets; the text sits a little high, as in the figma. */
-		padding: 30px 28px 22px;
-		text-align: center;
+		align-items: flex-start;
+		/* clear of the grommets; opening "tell me when it opens" never moves the letter. */
+		padding: calc(36px * var(--s)) calc(18px * var(--s)) calc(12px * var(--s));
+		text-align: left;
 	}
 
 	.gate__corner {
@@ -97,22 +91,11 @@
 		line-height: 16px;
 	}
 
-	@media (max-width: 759px) {
+	/* a big enough window: the picture at one and a half times, like the post. */
+	@media (min-width: 760px) and (min-height: 740px) {
 		.gate {
-			--art-w: 336px;
-			--art-h: 560px;
-			--card-x: 7;
-			--card-y: 248;
-			--card-w: 319;
-			--card-h: 297;
-			--drop: 0.27;
-		}
-		.gate__card {
-			left: calc(var(--card-x) / 336 * 100%);
-			top: calc(var(--card-y) / 560 * 100%);
-			width: calc(var(--card-w) / 336 * 100%);
-			height: calc(var(--card-h) / 560 * 100%);
-			padding: 30px 20px 20px;
+			--s: 1.5;
+			--drop: 0.5;
 		}
 	}
 </style>

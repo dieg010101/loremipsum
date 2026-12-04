@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import GateCard from '$lib/components/GateCard.svelte';
 	import Newsletter from '$lib/components/Newsletter.svelte';
+	import GatePassword from '$lib/components/GatePassword.svelte';
 	import RichText from '$lib/components/RichText.svelte';
 	import '../enter/gate.css';
 
@@ -9,7 +10,6 @@
 
 	// without javascript the sign-up comes back here with its answer: stay open for it.
 	let asking = $state(page.url.searchParams.get('signup') === 'newsletter');
-	const enter = $derived(data.to === '/' ? '/enter' : `/enter?to=${encodeURIComponent(data.to)}`);
 
 	function ontoggle(event: Event) {
 		asking = (event.currentTarget as HTMLDetailsElement).open;
@@ -35,6 +35,6 @@
 	</details>
 
 	{#snippet corner()}
-		<a class="gate-quiet" href={enter} data-sveltekit-reload>enter with password</a>
+		<GatePassword to={data.to} />
 	{/snippet}
 </GateCard>

@@ -1,5 +1,5 @@
-/* what goes on the password page's card: one blank line under the statement, then the
-   links, or a field and a button in their place. */
+/* what goes on the password page's card: the letter on /closed; on /enter (the way in
+   without javascript) the statement, then a field and a button. */
 @layer components {
 	/* the letter reads as a letter: from the left, a blank line between paragraphs. */
 	.gate-letter {
@@ -9,78 +9,32 @@
 	.gate-letter p + p {
 		margin-top: 1.5em;
 	}
-	.gate-letter ~ .gate-tell {
-		text-align: left;
-	}
-	.gate-letter ~ .gate-tell .newsletter,
-	.gate-letter ~ .gate-tell .newsletter__row {
-		justify-content: flex-start;
-	}
 
-	.gate-tell,
 	.gate-enter {
 		margin-top: 1.5em;
 		width: 100%;
 	}
-	.gate-tell summary {
-		display: inline;
-		list-style: none;
-		color: var(--link);
-		text-decoration: underline;
-		text-decoration-thickness: from-font;
-		cursor: pointer;
-	}
-	.gate-tell summary::-webkit-details-marker {
-		display: none;
-	}
-	.gate-tell[open] summary {
-		display: none;
-	}
-
-	/* the newsletter form, made small enough for the card: label, field, button on one
-	   line, the answer under them. */
-	.gate-tell .newsletter {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: center;
-		gap: 0 0.5em;
-	}
-	.gate-tell .newsletter__label {
-		min-width: 0;
-		margin: 0;
-	}
-	.gate-tell .newsletter__row,
 	.gate-row {
 		display: flex;
-		justify-content: center;
+		justify-content: flex-start;
 		align-items: center;
 		gap: 0.5em;
 	}
-	.gate-tell .newsletter__field,
 	.gate-field {
 		width: 11.5em;
 		height: 1.7em;
 		margin: 0;
 		font-size: 1em;
 	}
-	.gate-tell .newsletter__button {
-		margin: 0;
-	}
 	.gate .button {
 		font-size: 1em;
 	}
-	.gate-tell .newsletter__message,
 	.gate-message {
-		flex-basis: 100%;
 		margin-top: 0.5em;
 		min-height: 1.5em;
 	}
-	.gate-tell .newsletter__message:empty {
-		display: block;
-	}
 
-	/* the way in: there, but quiet. */
+	/* the way back: there, but quiet. */
 	.gate-quiet,
 	.gate-quiet:visited {
 		color: var(--black);
@@ -92,7 +46,6 @@
 
 	/* phones zoom into any field set smaller than 16px. */
 	@media (pointer: coarse) {
-		.gate-tell .newsletter__field,
 		.gate-field {
 			font-size: max(16px, 1em);
 			height: 1.75em;

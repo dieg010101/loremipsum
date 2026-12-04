@@ -2,9 +2,8 @@
 	import type { Snippet } from 'svelte';
 
 	// the password page, drawn like the instagram post: the bow, two dotted cords (shortened
-	// from figma's R3) and the hairline card they hold, as one 1-bit picture. the card is a
-	// little taller than R3's so "tell me when it opens" fits under the letter. the words on
-	// the card are real text laid over it. everything (picture, type, spacing) is measured in
+	// from figma's R3) and the hairline card they hold, as one 1-bit picture. the card is
+	// R3's own height. the words on the card are real text laid over it. everything (picture, type, spacing) is measured in
 	// the picture's own pixels times --s (1 everywhere for now), so it all scales together.
 	let { children, corner }: { children: Snippet; corner?: Snippet } = $props();
 </script>
@@ -15,7 +14,7 @@
 			class="gate__picture"
 			src="/closed/card.png"
 			width="336"
-			height="456"
+			height="416"
 			alt="a ribbon tied in a bow, with a card hanging from it on two dotted cords."
 		/>
 		<div class="gate__card">
@@ -28,7 +27,7 @@
 
 <style>
 	.gate {
-		/* the picture is 336×456; its card is the box at 7,200, 317×241. */
+		/* the picture is 336×416; its card is the box at 7,200, 317×201. */
 		--s: 1;
 		--drop: 0.4; /* how much of the spare height sits above the bow */
 
@@ -42,7 +41,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		padding: max(48px, calc((100svh - 456px * var(--s)) * var(--drop))) var(--margin) 64px;
+		padding: max(48px, calc((100svh - 416px * var(--s)) * var(--drop))) var(--margin) 64px;
 	}
 
 	.gate__art {
@@ -64,13 +63,13 @@
 	.gate__card {
 		position: absolute;
 		left: calc(7 / 336 * 100%);
-		top: calc(200 / 456 * 100%);
+		top: calc(200 / 416 * 100%);
 		width: calc(317 / 336 * 100%);
-		height: calc(241 / 456 * 100%);
+		height: calc(201 / 416 * 100%);
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		/* clear of the grommets; opening "tell me when it opens" never moves the letter. */
+		/* clear of the grommets. */
 		padding: calc(36px * var(--s)) calc(18px * var(--s)) calc(12px * var(--s));
 		text-align: left;
 	}

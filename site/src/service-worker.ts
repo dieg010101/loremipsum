@@ -41,6 +41,7 @@ sw.addEventListener('fetch', (event) => {
 	const { request } = event;
 	if (request.method !== 'GET' || request.headers.has('range')) return;
 	const url = new URL(request.url);
+	if (url.origin === location.origin && url.pathname.startsWith('/works/secondself/')) return;
 
 	if (url.origin === location.origin && SHELL.includes(url.pathname)) {
 		event.respondWith(caches.match(request).then((hit) => hit ?? fetch(request)));

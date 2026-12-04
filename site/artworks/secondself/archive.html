@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ㅤ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='none' stroke='%23000' stroke-width='7' stroke-linejoin='round' d='M50 90C20 67 5 51 5 32 5 18 16 7 30 7c9 0 16 5 20 12 4-7 11-12 20-12 14 0 25 11 25 25 0 19-15 35-45 58z'/%3E%3C/svg%3E">
+<style>
+:root { --paper: #f3f2ef; --ink: #111111; --grey: #8a8a8a; --rule: #111111; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 12.5px/1.32 Helvetica, "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.back { position: fixed; top: 8px; left: 8px; width: 44px; height: 44px; display: grid; place-items: center;
+  color: var(--ink); text-decoration: none; font: 20px/1 Helvetica, "Helvetica Neue", Arial, sans-serif; background: var(--paper); z-index: 2; }
+.back:hover, .back:focus-visible { outline: none; text-decoration: underline; }
+main { padding: 64px max(4vw, 16px) 72px; }
+h1 { margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); font-size: 12.5px; font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; column-span: all; }
+ol { list-style: none; margin: 0; padding: 0; columns: 4 220px; column-gap: 28px; }
+li { break-inside: avoid; display: grid; grid-template-columns: 3.2em minmax(0, 1fr); padding: 0 0 9px; }
+li .n { color: var(--ink); }
+li time { display: block; }
+li a { display: inline-block; color: var(--grey); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; overflow-wrap: anywhere; padding: 1px 0; }
+li a:hover, li a:focus-visible { color: var(--ink); outline: none; }
+footer { margin-top: 40px; padding-top: 6px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 4px 22px; }
+footer a { color: var(--grey); text-decoration: none; padding: 6px 0; }
+footer a[aria-current="page"] { color: var(--ink); }
+footer a:hover, footer a:focus-visible { color: var(--ink); outline: none; text-decoration: underline; }
+@media (max-width: 520px) { main { padding-top: 60px; } ol { columns: 1; } }
+</style>
+</head>
+<body>
+<a class="back" href="index.html" aria-label="Back to the sculpture">&lt;</a>
+<main>
+  <h1 id="title"></h1>
+  <ol id="list" aria-label="Likes"></ol>
+</main>
+<script src="walls.js"></script>
+<script src="archive-data.js"></script>
+<script>
+{
+  const fmtTZ = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', month: '2-digit', day: '2-digit', year: '2-digit', hour: 'numeric', minute: '2-digit', hour12: true });
+  const fmt = d => { const p = Object.fromEntries(fmtTZ.formatToParts(d).map(x => [x.type, x.value])); return p.month + '/' + p.day + '/' + p.year + ' - ' + p.hour + ':' + p.minute + ' ' + p.dayPeriod.toUpperCase(); };
+  function show() {
+    const i = WALLS.walls.findIndex(w => w.slug === location.hash.slice(1));
+    const rows = (i >= 0 ? ARCHIVE[i] : ARCHIVE.flat()).slice().sort((a, b) => a[0] - b[0]);
+    document.getElementById('title').textContent = (i >= 0 ? WALLS.walls[i].name : 'every like') + ' (' + rows.length + ')';
+    const list = document.getElementById('list');
+    list.textContent = '';
+    rows.forEach(([ts, , , link], n) => {
+      const li = document.createElement('li');
+      const num = document.createElement('span'); num.className = 'n'; num.textContent = n + 1;
+      const body = document.createElement('span');
+      const t = document.createElement('time'); t.dateTime = new Date(ts * 1000).toISOString(); t.textContent = fmt(new Date(ts * 1000));
+      body.append(t);
+      if (link) {
+        const a = document.createElement('a');
+        a.href = 'https://www.instagram.com/' + link + '/'; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.textContent = 'https://www.instagram.com/' + link + '/';
+        body.append(a);
+      }
+      li.append(num, body); list.append(li);
+    });
+    document.title = String(rows.length);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>

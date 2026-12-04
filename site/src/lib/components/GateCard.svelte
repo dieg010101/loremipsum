@@ -5,13 +5,11 @@
 	// from figma's R3) and the hairline card they hold, as one 1-bit picture. the card is a
 	// little taller than R3's so "tell me when it opens" fits under the letter. the words on
 	// the card are real text laid over it. everything (picture, type, spacing) is measured in
-	// the picture's own pixels times --s, so the card keeps its proportions at every size.
+	// the picture's own pixels times --s (1 everywhere for now), so it all scales together.
 	let { children, corner }: { children: Snippet; corner?: Snippet } = $props();
 </script>
 
 <div class="gate">
-	<p class="gate__wordmark">lorem ipsum</p>
-
 	<div class="gate__art">
 		<img
 			class="gate__picture"
@@ -45,13 +43,6 @@
 		flex-direction: column;
 		align-items: center;
 		padding: max(48px, calc((100svh - 456px * var(--s)) * var(--drop))) var(--margin) 64px;
-	}
-
-	.gate__wordmark {
-		position: absolute;
-		top: var(--margin);
-		left: var(--margin);
-		line-height: 16px;
 	}
 
 	.gate__art {
@@ -91,11 +82,10 @@
 		line-height: 16px;
 	}
 
-	/* a big enough window: the picture at one and a half times, like the post. */
-	@media (min-width: 760px) and (min-height: 740px) {
+	/* a big window: the picture at its own size, a little nearer the middle. */
+	@media (min-width: 760px) {
 		.gate {
-			--s: 1.5;
-			--drop: 0.5;
+			--drop: 0.45;
 		}
 	}
 </style>

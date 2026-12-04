@@ -2,11 +2,11 @@
 	import { page } from '$app/state';
 	import GateCard from '$lib/components/GateCard.svelte';
 	import Newsletter from '$lib/components/Newsletter.svelte';
+	import RichText from '$lib/components/RichText.svelte';
 	import '../enter/gate.css';
 
 	let { data } = $props();
 
-	const email = $derived(page.data.settings.email);
 	// without javascript the sign-up comes back here with its answer: stay open for it.
 	let asking = $state(page.url.searchParams.get('signup') === 'newsletter');
 	const enter = $derived(data.to === '/' ? '/enter' : `/enter?to=${encodeURIComponent(data.to)}`);
@@ -18,7 +18,9 @@
 </script>
 
 <GateCard>
-	<p><span class="strong">lorem ipsum</span> art group<br />is not open yet.</p>
+	<div class="gate-letter">
+		{#each data.letter as paragraph, i (i)}<p><RichText text={paragraph} /></p>{/each}
+	</div>
 
 	<!-- "tell me when it opens": the same list as the newsletter. -->
 	<details class="gate-tell" open={asking} {ontoggle}>
@@ -31,7 +33,6 @@
 			sending="sending…"
 		/>
 	</details>
-	{#if !asking}<p><a href="mailto:{email}">{email}</a></p>{/if}
 
 	{#snippet corner()}
 		<a class="gate-quiet" href={enter} data-sveltekit-reload>enter with password</a>

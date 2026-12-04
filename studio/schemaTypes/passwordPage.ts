@@ -13,6 +13,12 @@ export const passwordPage = defineType({
   icon: LockIcon,
   fields: [
     defineField({
+      name: 'letter',
+      type: 'richText',
+      description:
+        'What the card says. A blank line between paragraphs (Enter), a line break inside one (Shift+Enter). Keep it short: it has to fit on the card. Under it, the site always adds “tell me when it opens”.',
+    }),
+    defineField({
       name: 'on',
       title: 'Show the password page',
       type: 'boolean',

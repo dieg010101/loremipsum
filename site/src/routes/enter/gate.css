@@ -1,6 +1,22 @@
 /* what goes on the password page's card: one blank line under the statement, then the
    links, or a field and a button in their place. */
 @layer components {
+	/* the letter reads as a letter: from the left, a blank line between paragraphs. */
+	.gate-letter {
+		width: 100%;
+		text-align: left;
+	}
+	.gate-letter p + p {
+		margin-top: 19.5px;
+	}
+	.gate-letter ~ .gate-tell {
+		text-align: left;
+	}
+	.gate-letter ~ .gate-tell .newsletter,
+	.gate-letter ~ .gate-tell .newsletter__row {
+		justify-content: flex-start;
+	}
+
 	.gate-tell,
 	.gate-enter {
 		margin-top: 19.5px;

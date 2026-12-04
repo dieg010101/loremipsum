@@ -11,7 +11,11 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const short = pathname.match(/^\/e\/(\d+)(\/\d+)?\/?$/);
 	if (short) redirect(301, `/exhibitions/${short[1]}${short[2] ?? ''}${search}`);
 
-	if (pathname === '/works' || pathname.startsWith('/works/') || pathname === '/portfolio')
+	if (
+		pathname === '/works' ||
+		(pathname.startsWith('/works/') && !pathname.startsWith('/works/secondself/')) ||
+		pathname === '/portfolio'
+	)
 		redirect(301, '/index');
 	if (pathname.startsWith('/gallery/')) redirect(301, '/index');
 	if (pathname.startsWith('/webstore/coming-soon')) redirect(301, '/webstore');

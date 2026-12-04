@@ -2,6 +2,8 @@ import { createClient, type SanityClient } from '@sanity/client';
 import type { Cookies } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import { previewToken } from './preview';
+import { toParagraphs } from './content/sanity';
+import type { Rich } from '$lib/types';
 
 // the password page: before the gallery opens, every address shows one card, "lorem
 // ipsum art group is not open yet.", and only people with the password see the site.
@@ -18,9 +20,20 @@ export const GATE_ID = 'secret.passwordPage';
 /** the cookie a visitor gets with the right password. */
 export const PASS_COOKIE = 'lorem-pass';
 
-export type Gate = { on: boolean; password: string };
+export type Gate = { on: boolean; password: string; letter: Rich[] };
 
-const OFF: Gate = { on: false, password: '' };
+/** what the card says until the studio says otherwise. */
+export const LETTER: Rich[] = [
+	[{ text: 'dear friends,' }],
+	[
+		{
+			text: 'on december 7 we open an online gallery of our own. we hope you’ll come see the first show.'
+		}
+	],
+	[{ text: 'yours,\n' }, { text: 'lorem ipsum', strong: true }, { text: ' art group' }]
+];
+
+const OFF: Gate = { on: false, password: '', letter: LETTER };
 const DAYS = 30;
 // a switch in the studio reaches the site within this, plus however long the edge has a
 // page cached (pages are never cached while the gate is on, see hooks.server.ts).
@@ -43,11 +56,17 @@ export async function readGate(): Promise<Gate> {
 			token,
 			perspective: 'published'
 		});
-		const doc = await client.fetch<{ on?: boolean; password?: string } | null>(
-			`*[_id == $id][0]{ on, password }`,
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const doc = await client.fetch<{ on?: boolean; password?: string; letter?: any[] } | null>(
+			`*[_id == $id][0]{ on, password, letter }`,
 			{ id: GATE_ID }
 		);
-		const gate = { on: doc?.on === true, password: (doc?.password ?? '').trim() };
+		const letter = toParagraphs(doc?.letter).filter((p) => p.some((s) => s.text.trim()));
+		const gate = {
+			on: doc?.on === true,
+			password: (doc?.password ?? '').trim(),
+			letter: letter.length ? letter : LETTER
+		};
 		memo = { at: Date.now(), gate };
 		return gate;
 	} catch (error) {

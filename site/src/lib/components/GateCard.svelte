@@ -2,7 +2,8 @@
 	import type { Snippet } from 'svelte';
 
 	// the password page (figma, section O, "R3"): the bow, its two dotted cords and the
-	// hairline card they hold, one 1-bit picture per composition. the words on the card
+	// hairline card they hold, one 1-bit picture per composition. the card is drawn
+	// taller than in the figma (80 and 96 rows of its middle repeated) to hold the letter. the words on the card
 	// are real text laid over the picture's card, so they can be read, copied and linked.
 	let { children, corner }: { children: Snippet; corner?: Snippet } = $props();
 </script>
@@ -12,12 +13,12 @@
 
 	<div class="gate__art">
 		<picture>
-			<source media="(max-width: 759px)" srcset="/closed/bow-mobile.png" width="336" height="464" />
+			<source media="(max-width: 759px)" srcset="/closed/card-mobile.png" width="336" height="560" />
 			<img
 				class="gate__picture"
-				src="/closed/bow-desktop.png"
+				src="/closed/card-desktop.png"
 				width="506"
-				height="580"
+				height="660"
 				alt="a ribbon tied in a bow, with a card hanging from it on two dotted cords."
 			/>
 		</picture>
@@ -33,12 +34,12 @@
 	/* the figma frames: desktop 1440×900, mobile 390×844, white, helvetica 13/150%. */
 	.gate {
 		--art-w: 506px;
-		--art-h: 580px;
+		--art-h: 660px;
 		/* the card inside the picture, in its pixels. */
 		--card-x: 82;
 		--card-y: 360;
 		--card-w: 345;
-		--card-h: 205;
+		--card-h: 285;
 		--drop: 0.4; /* how much of the spare height sits above the bow */
 
 		position: relative;
@@ -77,15 +78,15 @@
 	.gate__card {
 		position: absolute;
 		left: calc(var(--card-x) / 506 * 100%);
-		top: calc(var(--card-y) / 580 * 100%);
+		top: calc(var(--card-y) / 660 * 100%);
 		width: calc(var(--card-w) / 506 * 100%);
-		height: calc(var(--card-h) / 580 * 100%);
+		height: calc(var(--card-h) / 660 * 100%);
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
 		/* clear of the grommets; the text sits a little high, as in the figma. */
-		padding: 20px 24px 28px;
+		padding: 30px 28px 22px;
 		text-align: center;
 	}
 
@@ -99,19 +100,19 @@
 	@media (max-width: 759px) {
 		.gate {
 			--art-w: 336px;
-			--art-h: 464px;
+			--art-h: 560px;
 			--card-x: 7;
 			--card-y: 248;
 			--card-w: 319;
-			--card-h: 201;
+			--card-h: 297;
 			--drop: 0.27;
 		}
 		.gate__card {
 			left: calc(var(--card-x) / 336 * 100%);
-			top: calc(var(--card-y) / 464 * 100%);
+			top: calc(var(--card-y) / 560 * 100%);
 			width: calc(var(--card-w) / 336 * 100%);
-			height: calc(var(--card-h) / 464 * 100%);
-			padding: 18px 16px 24px;
+			height: calc(var(--card-h) / 560 * 100%);
+			padding: 30px 20px 20px;
 		}
 	}
 </style>

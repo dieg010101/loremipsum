@@ -16,21 +16,13 @@
 	});
 
 	const run = $derived(!phone || anyway);
-	// Studio runs on a separate Pages hostname. Keep gallery-hosted frames on the
-	// current host so the frame uses the same preview or password session.
-	const galleryWorks = 'https://loremipsum.gallery/works/';
-	const frameUrl = $derived(
-		website.url.startsWith(galleryWorks)
-			? website.url.slice('https://loremipsum.gallery'.length)
-			: website.url
-	);
 </script>
 
 {#if run}
 	<div class="media-box media-box--website" style:--ratio={16 / 10} style:--color="#ffffff">
 		<iframe
 			class="media-box__frame"
-			src={frameUrl}
+			src={website.url}
 			{title}
 			loading="lazy"
 			sandbox="allow-scripts allow-popups allow-forms allow-pointer-lock"

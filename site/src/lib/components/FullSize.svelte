@@ -6,8 +6,6 @@
 	import { workHref } from '$lib/work';
 	import { isShortcut } from '$lib/keys.svelte';
 
-	// the work on white, as large as the screen allows, at every pixel there is.
-	// a modal dialog: the page behind it is out of reach until it closes.
 	type Props = {
 		works: Work[];
 		index: number;
@@ -30,8 +28,6 @@
 
 	let dialog: HTMLDialogElement | undefined = $state();
 
-	// with a mouse, clicking the picture goes back, as the zoom-out cursor says.
-	// on a touch screen a tap is too easy to make by accident, so it's close or swipe.
 	function shrink() {
 		if (matchMedia('(pointer: fine)').matches) onclose();
 	}
@@ -39,14 +35,12 @@
 	let failed = $state(false);
 
 	$effect(() => {
-		// a new work: show its colour until it arrives.
 		void work.index;
 		loaded = false;
 		failed = false;
 	});
 
 	$effect(() => {
-		// fetch the neighbours now, so ← and → are instant.
 		for (const w of [previous, next]) {
 			if (!w?.image || w === work) continue;
 			const img = new Image();
@@ -73,8 +67,6 @@
 	function onkeydown(event: KeyboardEvent) {
 		if (event.metaKey || event.ctrlKey || event.altKey) return;
 		const letter = isShortcut(event);
-		// j back, k on, as in the exhibition. f closes what f opened; so does space,
-		// unless it's pressing a button.
 		const onButton = event.target instanceof Element && event.target.closest('button');
 		if (many && (event.key === 'ArrowLeft' || (letter && event.key === 'j')))
 			onmove(previous.index);
@@ -85,20 +77,17 @@
 		event.preventDefault();
 	}
 
-	// esc: the dialog's own cancel. we close through the history instead, so back works too.
 	function oncancel(event: Event) {
 		event.preventDefault();
 		onclose();
 	}
 
-	// links that work as links (a new tab, a copied address), and move in place on a plain click.
 	function go(event: MouseEvent, to: number) {
 		if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
 		event.preventDefault();
 		onmove(to);
 	}
 
-	// on a phone: swipe sideways for the next one.
 	let touch: { x: number; y: number } | null = null;
 	function ontouchstart(event: TouchEvent) {
 		touch =
@@ -107,7 +96,6 @@
 				: null;
 	}
 	function ontouchend(event: TouchEvent) {
-		// pinched in to look closer: the swipe is for panning, not for moving on.
 		const zoomed = (window.visualViewport?.scale ?? 1) > 1.01;
 		if (!touch || !many || zoomed) return;
 		const dx = event.changedTouches[0].clientX - touch.x;
@@ -117,7 +105,6 @@
 		onmove(dx < 0 ? next.index : previous.index);
 	}
 
-	// as wide as the screen allows: the browser picks the file for that many device pixels.
 	function sizesFor(w: Work) {
 		const img = w.image!;
 		return `min(100vw, calc((100vh - 76px) * ${(img.width / img.height).toFixed(4)}))`;
@@ -172,7 +159,6 @@
 		>
 	</p>
 
-	<!-- the caption is read out as each work comes in. -->
 	<p class="full__caption">
 		<span aria-live="polite"
 			><span class="desktop-only"

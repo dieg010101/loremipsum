@@ -9,7 +9,6 @@ const KINDS = [
 ]
 
 const isHere = (kind?: string) => kind === 'letter' || kind === 'essay' || kind === 'conversation'
-// older entries saved as "substack" are links too, and show as press.
 const isLink = (kind?: string) => kind === 'press' || kind === 'substack'
 
 export const journalEntry = defineType({

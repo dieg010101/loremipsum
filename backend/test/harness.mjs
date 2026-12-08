@@ -1,5 +1,3 @@
-// runs lorem-ipsum.gs in node against stand-ins for the google services it uses,
-// so its behaviour can be checked before it is deployed. node backend/test/harness.mjs
 import { readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import vm from "node:vm";
@@ -9,8 +7,6 @@ const source = readFileSync(
   new URL("../lorem-ipsum.gs", import.meta.url),
   "utf8",
 );
-
-// ----------------------------------------------------------------- stand-ins
 
 class Range {
   constructor(sheet, row, col, rows = 1, cols = 1) {
@@ -49,7 +45,6 @@ class Sheet {
   getName() {
     return this.name;
   }
-  // like sheets: a leading ' marks text, and isn't part of the value.
   set(row, col, v) {
     while (this.data.length < row) this.data.push([]);
     this.data[row - 1][col - 1] =
@@ -172,8 +167,6 @@ function services() {
     setQuota: (n) => (quota = n),
   };
 }
-
-// ------------------------------------------------------------------- the run
 
 const world = services();
 const context = vm.createContext(world.g);
@@ -457,7 +450,6 @@ test("contact messages are archived", () => {
 });
 
 test("a letter goes to confirmed addresses only, a day at a time, and never twice", () => {
-  // three more confirmed readers and one who never confirmed.
   for (const email of [
     "b@example.test",
     "c@example.test",
@@ -478,9 +470,9 @@ test("a letter goes to confirmed addresses only, a day at a time, and never twic
   world.props.set("LETTER", "letter no. 1");
   world.props.set("LETTER_LIST", "newsletter");
 
-  world.setQuota(7); // 7 left today, 5 kept back: 2 go.
+  world.setQuota(7);
   assert.equal(call("sendLetter()"), 2);
-  world.setQuota(100); // the next day.
+  world.setQuota(100);
   assert.equal(call("sendLetter()"), 2);
   assert.equal(call("sendLetter()"), 0, "everyone has it");
   const letters = world.sent.filter((m) => m.via === "gmail");

@@ -1,8 +1,3 @@
-/**
- * the phone's lock screen, the headphones' buttons and the keyboard's media keys:
- * whichever player last started playing answers them. "previous" goes back to the
- * start, as on a cassette deck (there is no previous track here).
- */
 type Details = { title: string; artist?: string; artwork?: string | null };
 
 let owner: HTMLMediaElement | null = null;
@@ -17,15 +12,11 @@ const ACTIONS: MediaSessionAction[] = [
 ];
 
 function handle(action: MediaSessionAction, handler: MediaSessionActionHandler | null) {
-	// a browser that doesn't know an action throws: it just goes without it.
 	try {
 		navigator.mediaSession.setActionHandler(action, handler);
-	} catch {
-		/* not offered here */
-	}
+	} catch {}
 }
 
-/** the element now answers the lock screen. call it when it starts playing. */
 export function claim(media: HTMLMediaElement, details: Details) {
 	if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
 	owner = media;
@@ -50,7 +41,6 @@ export function claim(media: HTMLMediaElement, details: Details) {
 	position(media);
 }
 
-/** keeps the lock screen's bar in step: on seeking, playing and pausing. */
 export function position(media: HTMLMediaElement) {
 	if (owner !== media || !('mediaSession' in navigator)) return;
 	navigator.mediaSession.playbackState = media.paused ? 'paused' : 'playing';
@@ -61,12 +51,9 @@ export function position(media: HTMLMediaElement) {
 			playbackRate: media.playbackRate || 1,
 			position: Math.min(media.currentTime, media.duration)
 		});
-	} catch {
-		/* an older browser */
-	}
+	} catch {}
 }
 
-/** the element is going away: if it had the lock screen, let it go. */
 export function release(media: HTMLMediaElement | undefined) {
 	if (!media || owner !== media || !('mediaSession' in navigator)) return;
 	owner = null;

@@ -1,12 +1,16 @@
 @layer components {
-	/* as wide as the column allows and no taller than --max-height, at the image's
-	   own proportions. the colour block shows until the pixels arrive. */
 	.picture {
 		position: relative;
 		display: block;
 		width: min(100%, var(--max-height, 100000px) * var(--ratio));
 		aspect-ratio: var(--ratio);
 		background: var(--color);
+	}
+	/* Work images fit the screen height (never below the old 620px cap, never above 960px).
+	   Wide images are limited by the column width and don't change; tall ones (e.g. 2:3 bags)
+	   no longer shrink to a narrow strip. The phone rule in work-row.css overrides this. */
+	.work-picture {
+		--max-height: clamp(620px, 100svh - 96px, 960px);
 	}
 	.picture--loaded {
 		background: none;

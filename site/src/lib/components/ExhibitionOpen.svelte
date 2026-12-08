@@ -48,28 +48,23 @@
 
 	const works = $derived(worksOf(e));
 	const images = $derived(works.filter((w) => w.medium === 'image' && w.image));
-	// const artists = $derived(e.chapters.length); // for "with", commented out below
+	// const artists = $derived(e.chapters.length);
 	const day = $derived(dayStatus(e, new Date(now)));
 	const entries = $derived(zipEntries(e));
 	const email = $derived(page.data.settings.email);
-	// "accessed" is the reader's own day: the server's guess first, their clock once here.
 	let here: Date | null = $state(null);
 	onMount(() => (here = new Date()));
 	const cite = $derived(citation(e, here ?? new Date(now)));
 
-	// mobile: the contents and the contact sheet open in place.
 	let showContents = $state(false);
 	let showSheet = $state(false);
 
-	// full size is a shallow route: the address becomes the work's own, so it can be
-	// shared, and back closes it.
 	const full = $derived(page.state.full);
 	const workUrl = (index: number) => `/exhibitions/${e.number}/${index}`;
 	const open = (index: number) => pushState(workUrl(index), { full: index });
 	const move = (index: number) => replaceState(workUrl(index), { full: index });
 	const close = () => history.back();
 
-	// closing after looking through a few: the page waits at the last one you saw.
 	let seen: number | undefined;
 	let openedAt: number | undefined;
 	$effect(() => {
@@ -91,8 +86,6 @@
 </script>
 
 <div class="exhibition" id="top">
-	<!-- the phone version starts with the number, the title and the text. the exhibition
-	     showing now skips it: the header's now line already says "exhibition 14, day 6 of 30". -->
 	{#if page.data.showing?.number !== e.number}<p class="exhibition__kicker mobile-only">
 			exhibition {e.number}{#if day}{' · '}{day}{/if}
 		</p>{/if}
@@ -152,7 +145,6 @@
 
 	{#each e.chapters as chapter (chapter.number)}
 		<section class="chapter" aria-labelledby="artist-{chapter.number}">
-			<!-- the artist first, on every screen: their name, a line about them, and where to find them. -->
 			<header class="chapter__head grid">
 				<p class="chapter__number">{String(chapter.number).padStart(2, '0')}</p>
 				<h2
@@ -232,10 +224,11 @@
 				{entries}
 				filename="lorem ipsum {e.number}, {e.title}.zip"
 				{email}
-			/>: every image at full size, the video, the tape, the essay, the book and every label, as
-			files you can keep.<br />{#if e.files.list}<a href={e.files.list.url}>the list of works</a>
+			/>: every work at full size, with every label and text, as files you can keep.<br
+			/>{#if e.files.list}<a href={e.files.list.url}>the list of works</a>
 				(.pdf{e.files.list.pages ? `, ${e.files.list.pages} pages` : ''}){DOT}{/if}<a
-				href="/exhibitions/{e.number}/exhibition.txt">the whole exhibition as one text file</a
+				href="/exhibitions/{e.number}/exhibition.txt"
+				data-sveltekit-reload>the whole exhibition as one text file</a
 			>
 			(.txt){#if e.files.pressRelease}{DOT}<a href={e.files.pressRelease.url}>press release</a> (.pdf){/if}
 		</p>

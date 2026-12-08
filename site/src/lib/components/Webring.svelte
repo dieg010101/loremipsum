@@ -3,12 +3,10 @@
 	import { sp } from '$lib/spaces';
 
 	type Link = { number: number; title: string } | null;
-	// next is a link once it has opened; before that, just its date.
 	type Props = { before: Link; next: Link; nextLabel: string };
 	let { before, next, nextLabel }: Props = $props();
 </script>
 
-<!-- one row on a computer; on a phone, one per line (the gaps go). -->
 <nav class="webring" aria-label="the exhibitions, one after another">
 	<p class="webring__links">
 		<span class="webring__item"

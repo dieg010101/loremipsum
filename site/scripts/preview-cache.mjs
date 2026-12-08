@@ -1,10 +1,3 @@
-// the cloudflare worker looks in its cache before the site runs, by address alone.
-// a request from the studio's preview tab carries the preview cookie and must reach
-// the site (it shows drafts), so it skips that cache: it is treated like a request
-// that asked for "no-cache". (its answers are never cached either: they say
-// "private, no-store", see hooks.server.ts.) the cookie is checked properly inside
-// the site; here only its presence matters. if the adapter's worker ever changes and
-// the line isn't found, the build stops rather than ship a preview that can show stale pages.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const file = '.svelte-kit/cloudflare/_worker.js';

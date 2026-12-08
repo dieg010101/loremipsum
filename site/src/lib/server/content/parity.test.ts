@@ -3,17 +3,11 @@ import { demo } from './demo';
 import { sanitySource } from './sanity';
 import type { Work } from '$lib/types';
 
-// sanity was filled from the demo, so both should tell the same story. a query
-// that forgets a field (the index once lost every chapter's artist) shows up here
-// as a difference. it reads the live dataset, so it only runs when asked:
-//   SANITY_PARITY=1 npx vitest run parity
 const run =
 	import.meta.env.SANITY_PARITY === '1' ||
 	(globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env
 		.SANITY_PARITY === '1';
 
-// the structure: who, what, where, and on sale how. (sanity's older exhibitions
-// carry stand-in pictures and files the demo leaves out, so media isn't compared.)
 const shape = (w: Work) => ({
 	medium: w.medium,
 	title: w.title,

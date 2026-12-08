@@ -8,8 +8,6 @@
 	import { workHref } from '$lib/work';
 	import RichText from './RichText.svelte';
 
-	// an essay: its title, then the text with notes in the margin. in the exhibition
-	// it's the first few paragraphs and a way to keep reading; on its own page, all of it.
 	let {
 		work,
 		whole = false,

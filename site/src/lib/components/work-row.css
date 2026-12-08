@@ -3,7 +3,6 @@
 		align-items: start;
 		scroll-margin-top: 40px;
 	}
-	/* focus lands here from j and k; the scroll already shows where you are. */
 	.work-row:focus {
 		outline: none;
 	}
@@ -26,7 +25,6 @@
 		.work-row__tombstone {
 			grid-column: 1;
 		}
-		/* on a phone the work is as wide as the screen allows, at any height. */
 		.work-row .picture,
 		.work-row .media-box,
 		.work-row .pdf__page {

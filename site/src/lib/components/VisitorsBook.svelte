@@ -6,7 +6,6 @@
 	import BookForm from './BookForm.svelte';
 	import BookEntries from './BookEntries.svelte';
 
-	// the book at the end of an exhibition: the form, the latest few lines, and a way to the rest.
 	type Props = {
 		exhibition: number;
 		entries: BookEntry[];

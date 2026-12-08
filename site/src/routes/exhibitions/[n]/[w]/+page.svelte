@@ -85,7 +85,6 @@
 	</section>
 
 	<nav class="work-page__nav" aria-label="the works on either side">
-		<!-- one row on a computer; on a phone, one link per line (the gaps go). -->
 		{#if data.previous}<a href="{base}/{data.previous.index}" rel="prev"
 				>← {data.previous.number} <em>{data.previous.title}</em></a
 			><span class="work-page__gap">{sp(6)}</span>{/if}<a href="{base}#work-{work.index}"

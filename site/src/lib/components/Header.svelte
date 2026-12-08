@@ -20,7 +20,6 @@
 		}
 	];
 
-	// the section you're in is plain text, not a link. a missing page is in none.
 	const path = $derived(page.status >= 400 ? '' : page.url.pathname);
 	const showing = $derived(page.data.showing);
 </script>
@@ -33,7 +32,6 @@
 					{#if path === item.href}
 						<span aria-current="page">{item.label}</span>
 					{:else if item.section(path)}
-						<!-- inside the section: it looks like where you are, and still takes you to its front page. -->
 						<a class="header__here" href={item.href} aria-current="true">{item.label}</a>
 					{:else}
 						<a href={item.href}>{item.label}</a>

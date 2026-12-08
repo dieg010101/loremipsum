@@ -10,7 +10,6 @@ async function sha256(text: string) {
 
 export type BookFailure = { book: { error: string; line: string; signer: string } };
 
-/** the form actions behind every visitors' book. */
 export const bookActions = {
 	async sign({ request, params, getClientAddress }: RequestEvent) {
 		const number = Number(params.n);
@@ -20,7 +19,6 @@ export const bookActions = {
 			.replace(/\s+/g, ' ');
 		const signer = String(form.get('signer') ?? '').slice(0, 80);
 
-		// bots fill every field, and write faster than anyone can: thank them and move on.
 		const elapsed = Number(form.get('elapsed') ?? NaN);
 		const tooFast = Number.isFinite(elapsed) && elapsed < 3000;
 		if (String(form.get('website') ?? '') || tooFast)

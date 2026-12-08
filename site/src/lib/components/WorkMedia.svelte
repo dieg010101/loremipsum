@@ -16,7 +16,6 @@
 	};
 	let { work, eager = false, whole = false, onfull, heading = 3 }: Props = $props();
 
-	// four columns on a computer; the whole width on a phone.
 	const SIZES = '(min-width: 760px) min(66vw, 947px), 100vw';
 </script>
 
@@ -40,7 +39,6 @@
 		image={work.image}
 		title={work.title}
 		sizes={SIZES}
-		maxHeight={620}
 		{eager}
 		href={work.image.full}
 		onopen={onfull}

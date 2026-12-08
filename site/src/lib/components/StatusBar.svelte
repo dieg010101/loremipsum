@@ -4,33 +4,24 @@
 	import { DOT, sp } from '$lib/spaces';
 	import { isShortcut, keys } from '$lib/keys.svelte';
 
-	// bottom left: which work you're at, and the keys. j steps back through the
-	// works (and from the first, up to the top) and k on; f opens the one you're
-	// at full size.
 	type Props = {
 		works: Work[];
 		onfull: (index: number) => void;
-		/** while something sits on top (full size), the keys belong to it. */
 		paused?: boolean;
-		/** where k goes after the last work. */
 		end?: string;
 	};
 	let { works, onfull, paused = false, end }: Props = $props();
 
-	/** the index of the work you're at; null before the first and after the last. */
 	let at: number | null = $state(null);
 	const current = $derived(works.find((w) => w.index === at) ?? null);
 	const canFull = $derived(current?.medium === 'image' && Boolean(current.image));
 
-	// a work scrolled to sits this far below the top (its scroll-margin).
 	const TOP = 40;
 	const rows = () =>
 		works
 			.map((w) => document.getElementById(`work-${w.index}`))
 			.filter((el): el is HTMLElement => Boolean(el));
 
-	// you're at the last work whose top has passed the middle of the screen, until
-	// you're well past its end.
 	function locate() {
 		const middle = innerHeight / 2;
 		const list = rows();
@@ -63,7 +54,6 @@
 
 	function go(target: HTMLElement) {
 		target.scrollIntoView({ block: 'start', behavior: 'instant' });
-		// the keyboard follows, so tab carries on from this work.
 		target.focus({ preventScroll: true });
 		locate();
 	}
@@ -72,7 +62,6 @@
 		const list = rows();
 		const endTarget = end ? document.getElementById(end) : null;
 		const targets = endTarget ? [...list, endTarget] : list;
-		// tops are measured against where a work lands when scrolled to.
 		if (by === 1) {
 			const next = targets.find((el) => el.getBoundingClientRect().top > TOP + 2);
 			if (next) go(next);
@@ -80,9 +69,7 @@
 			const before = targets.findLast((el) => el.getBoundingClientRect().top < TOP - 2);
 			if (before) go(before);
 			else if (scrollY > 0) {
-				// before the first work: back up to the title, the facts and the text.
 				scrollTo({ top: 0, behavior: 'instant' });
-				// the keyboard follows: tab starts again from the top of the page.
 				if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 				locate();
 			}

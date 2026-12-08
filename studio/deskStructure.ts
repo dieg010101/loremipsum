@@ -1,16 +1,13 @@
 import {CalendarIcon, CogIcon, DocumentTextIcon, HomeIcon, ImageIcon, LockIcon} from '@sanity/icons'
 import type {StructureBuilder, StructureResolver} from 'sanity/structure'
 
-// one of each, at a fixed id the site asks for.
 export const singletonTypes = new Set(['siteSettings', 'homePage', 'aboutPage', 'privacyPage', 'passwordPage'])
 
 const API = '2025-02-19'
 
-// id: where it's kept, if not at its type's name (the password page is private, at "secret.").
 const singleton = (S: StructureBuilder, type: string, title: string, icon?: typeof HomeIcon, id = type) =>
   S.listItem().title(title).icon(icon).schemaType(type).child(S.editor().id(type).schemaType(type).documentId(id))
 
-/** a list of exhibitions, newest opening first. */
 const exhibitions = (S: StructureBuilder, title: string, filter: string) =>
   S.listItem()
     .title(title)
@@ -24,13 +21,6 @@ const exhibitions = (S: StructureBuilder, title: string, filter: string) =>
         .defaultOrdering([{field: 'opens', direction: 'desc'}]),
     )
 
-// an exhibition moves through its life on its own, by its "opens" date: published
-// with a date to come, it's announced; once the date passes (and it has works), it's
-// open, the newest open one being the one showing now; when the next one opens, it
-// stays open in the list for good. unpublished, nobody sees it.
-//
-// the art and the writing live here. what visitors send (the visitors' book, the
-// newsletter, contact messages) lives in the google sheet: see backend/lorem-ipsum.gs.
 const deskStructure: StructureResolver = (S) =>
   S.list()
     .title('Content')
@@ -91,13 +81,11 @@ const deskStructure: StructureResolver = (S) =>
       S.divider(),
       S.documentTypeListItem('journalEntry').title('Letters'),
       S.divider(),
-      // the pages, each with its own words.
       singleton(S, 'homePage', 'Home', HomeIcon),
       singleton(S, 'aboutPage', 'About', DocumentTextIcon),
       singleton(S, 'privacyPage', 'Privacy', DocumentTextIcon),
       S.divider(),
       singleton(S, 'siteSettings', 'Site settings (footer, webstore, letters, contact)', CogIcon),
-      // the switch for "not open yet", and its password.
       singleton(S, 'passwordPage', 'Password page (closed until it opens)', LockIcon, 'secret.passwordPage'),
     ])
 

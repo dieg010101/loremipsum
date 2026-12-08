@@ -1,5 +1,3 @@
-// turns a rendered page into plain text: the main content, with links written out.
-
 const ENTITIES: Record<string, string> = {
 	amp: '&',
 	lt: '<',

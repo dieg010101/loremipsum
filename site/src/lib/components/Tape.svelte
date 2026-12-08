@@ -4,11 +4,6 @@
 	import { tapeBar, tapeClock } from '$lib/format';
 	import { sp } from '$lib/spaces';
 
-	// the tape: "play  00:00 [######..........] 12:04  rewind", for sound and video alike.
-	// press or drag along the bar to go there: the brackets are the very start and the
-	// very end, and each dot is the start of its stretch, so the first one is 00:00.
-	// "rewind" goes back to the start. on the keyboard, with the bar focused: ← → ten
-	// seconds (a minute with shift, or page up and down), home or 0 the start, end the end.
 	type Props = {
 		title: string;
 		paused: boolean;
@@ -22,12 +17,10 @@
 
 	let line: HTMLElement | undefined = $state();
 	let bar: HTMLElement | undefined = $state();
-	// 32 cells, or as few as 4 when the line is narrower (a phone): it never overflows.
 	let cells = $state(32);
 
 	onMount(() => {
 		if (!line) return;
-		// "pause 00:00 [....] 00:00  rewind": 28 characters around the cells.
 		const fit = () => {
 			if (!line || !bar) return;
 			const char = bar.getBoundingClientRect().width / (cells + 2);
@@ -40,7 +33,6 @@
 
 	const seek = (seconds: number) => total > 0 && onseek(Math.max(0, Math.min(total, seconds)));
 
-	// which character the pointer is on: "[" and before is the start, "]" and after the end.
 	function at(x: number) {
 		if (!bar) return 0;
 		const box = bar.getBoundingClientRect();
@@ -78,7 +70,6 @@
 		event.preventDefault();
 	}
 
-	// at the end, "play" reads "again" (the same width as "pause"): it starts over.
 	const label = $derived(paused ? (ended ? 'again' : 'play') : 'pause');
 </script>
 

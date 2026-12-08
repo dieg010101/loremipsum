@@ -2,8 +2,6 @@
 	import { sp } from '$lib/spaces';
 	import type { CiteStyle } from '$lib/exhibition';
 
-	// three styles, all three always listed: the one showing is plain black text,
-	// so you can see where you are and click any other to switch back.
 	type Formats = Record<CiteStyle, string>;
 	let { formats, title }: { formats: Formats; title: string } = $props();
 
@@ -20,7 +18,6 @@
 			clearTimeout(timer);
 			timer = setTimeout(() => (copied = false), 3000);
 		} catch {
-			// no clipboard (an old browser, or not allowed): select the text instead.
 			const node = document.getElementById('citation');
 			if (node) getSelection()?.selectAllChildren(node);
 		}
@@ -31,7 +28,6 @@
 		copied = false;
 	}
 
-	// mla sets the exhibition's title in italics.
 	const mla = $derived.by(() => {
 		const at = formats.mla.indexOf(`. ${title}. `);
 		if (at < 0) return null;

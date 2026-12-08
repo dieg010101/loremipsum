@@ -4,13 +4,10 @@
 
 	type Props = {
 		image: Image;
-		/** what the image is, for "… didn’t load". */
 		title: string;
 		sizes: string;
-		/** the tallest it may be, in px. */
 		maxHeight?: number;
 		eager?: boolean;
-		/** click opens it at full size. */
 		onopen?: () => void;
 		href?: string;
 		class?: string;
@@ -32,15 +29,12 @@
 	let attempt = $state(0);
 	let img: HTMLImageElement | undefined = $state();
 
-	// a work is never cropped and never moves: the box is the image's own shape,
-	// in its own average colour, from the first paint.
 	const ratio = $derived(image.width / image.height);
 	const src = $derived(
 		attempt ? `${image.src}${image.src.includes('?') ? '&' : '?'}retry=${attempt}` : image.src
 	);
 
 	$effect(() => {
-		// an image that finished before hydration fires no load event.
 		if (img?.complete && img.naturalWidth) loaded = true;
 	});
 
@@ -75,7 +69,6 @@
 			<button class="link-button" type="button" onclick={retry}>try again</button></span
 		>
 	{:else if href}
-		<!-- named by the image's own description, then where the link goes. -->
 		<a class="picture__link" {href} onclick={click} data-full={onopen ? '' : undefined}>
 			{@render picture()}<span class="visually-hidden"
 				>{image.alt ? ', ' : `${title}, `}full size</span

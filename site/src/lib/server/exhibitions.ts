@@ -2,13 +2,11 @@ import { error, redirect } from '@sveltejs/kit';
 import { content } from './content';
 import { isOpen, nextLabel, timeline } from '$lib/format';
 
-/** "14" → 14. anything else is not an exhibition. */
 export function exhibitionNumber(param: string) {
 	if (!/^\d{1,4}$/.test(param)) error(404, 'no such exhibition');
 	return Number(param);
 }
 
-/** an exhibition and where it sits among the others. */
 export async function loadExhibition(param: string) {
 	const number = exhibitionNumber(param);
 	if (String(number) !== param) redirect(301, `/exhibitions/${number}`);
@@ -26,8 +24,6 @@ export async function loadExhibition(param: string) {
 	const showing = isOpen(exhibition, now);
 
 	return {
-		// before it opens, the page gets the announcement and nothing else: what's in it
-		// stays on the server, where no one can read it out of the page's data early.
 		exhibition: showing
 			? { ...exhibition, status: 'open' as const }
 			: {
@@ -40,7 +36,6 @@ export async function loadExhibition(param: string) {
 		openCount: open.length,
 		current: current ? { number: current.number, title: current.title } : null,
 		before: before ? { number: before.number, title: before.title } : null,
-		// the one after: a link once it's open, otherwise its date.
 		after: after && afterOpen ? { number: after.number, title: after.title } : null,
 		afterLabel: after ? nextLabel(after, now) : nextLabel(next, now),
 		upcoming:

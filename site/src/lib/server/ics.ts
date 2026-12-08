@@ -1,7 +1,3 @@
-// a small ical (rfc 5545) calendar: one event per exhibition opening. the whole
-// calendar at /calendar.ics can be subscribed to, and new openings turn up in it.
-
-/** text values: backslash, semicolon, comma and newline are escaped. */
 const escape = (s: string) =>
 	s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 
@@ -13,17 +9,12 @@ const stamp = (iso: string | Date) =>
 
 const encoder = new TextEncoder();
 
-/**
- * lines longer than 75 octets are folded: a line break and one space. counted in
- * utf-8 bytes, and never inside a character, so accented titles survive.
- */
 export function fold(line: string) {
 	const out: string[] = [];
 	let current = '';
 	let bytes = 0;
 	for (const char of line) {
 		const size = encoder.encode(char).length;
-		// the first line holds 75 octets; continuations hold 74 after their leading space.
 		const limit = out.length === 0 ? 75 : 74;
 		if (bytes + size > limit) {
 			out.push(current);
@@ -43,7 +34,6 @@ export type CalendarEvent = {
 	opens: string;
 	url: string;
 	description: string;
-	/** when it was last edited, so calendar apps notice a change. */
 	updated?: string;
 };
 
@@ -62,7 +52,6 @@ export function calendar(
 		'METHOD:PUBLISH',
 		`X-WR-CALNAME:${escape(name)}`,
 		...(description ? [`X-WR-CALDESC:${escape(description)}`] : []),
-		// subscribed calendars check back once a day.
 		'REFRESH-INTERVAL;VALUE=DURATION:P1D',
 		'X-PUBLISHED-TTL:P1D'
 	];

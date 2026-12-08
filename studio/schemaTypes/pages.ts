@@ -19,6 +19,5 @@ const fields = [
   }),
 ]
 
-// singletons, edited at a fixed id ("aboutPage", "privacyPage").
 export const aboutPage = defineType({name: 'aboutPage', title: 'About', type: 'document', fields, preview: {prepare: () => ({title: 'About'})}})
 export const privacyPage = defineType({name: 'privacyPage', title: 'Privacy', type: 'document', fields, preview: {prepare: () => ({title: 'Privacy'})}})

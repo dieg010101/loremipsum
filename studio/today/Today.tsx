@@ -4,11 +4,6 @@ import {IntentLink} from 'sanity/router'
 import {SITE_URL} from '../presentation'
 import {WHEN} from './index'
 
-// the "Today" tab: one checklist for every exhibition, the list itself written in sanity
-// ("edit the list"), ticked here, cleared with "start a new round" when the next one
-// begins. under it, what sanity can see is still missing in that exhibition, and what
-// isn't published. nothing here counts visitors.
-
 const API = '2025-02-19'
 const SHARP = 2400
 const DOC = 'today.checklist'
@@ -63,7 +58,6 @@ const QUERY = `{
   },
   "checklist": *[_id == "${DOC}"][0]{items, sheetUrl, for, done}
 }`
-// drafts are their own documents in the raw view: this finds what isn't published.
 const DRAFTS = `*[_id in path("drafts.**") && _type in ["exhibition", "work", "artist", "journalEntry", "homePage", "aboutPage", "privacyPage", "siteSettings"]]{_id, _type, "title": coalesce(title, name)}`
 
 const DAY = 86_400_000
@@ -81,7 +75,6 @@ const KIND: Record<string, string> = {
   siteSettings: 'site settings',
 }
 
-// the site's type and spacing; the studio's own colours, so it reads in light and dark.
 const CSS = `
 .today { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; line-height: 18px;
   padding: 24px 16px 120px; max-width: 760px; -webkit-font-smoothing: antialiased; }
@@ -106,7 +99,6 @@ const Open = ({doc}: {doc: Ref}) => (
   </IntentLink>
 )
 
-/** what sanity can see is still missing in an exhibition: each line names what to open. */
 function missing(e: Exhibition, drafts: Set<string>) {
   const works = e.chapters.flatMap((c) => c.works)
   const lines: [string, Ref[]][] = [
@@ -160,7 +152,6 @@ export function Today() {
 
   useEffect(() => {
     load()
-    // anything changed anywhere (an edit, a tick, the list): look again.
     let timer: ReturnType<typeof setTimeout>
     const sub = client
       .listen(`*[!(_id in path("_.**"))]`, {}, {visibility: 'query', events: ['mutation']})
@@ -189,7 +180,6 @@ export function Today() {
   const drafts = new Set(data.drafts.map((d) => d._id))
   const ends = (e: Exhibition) =>
     e.opens ? Date.parse(e.opens) + (e.newFor ?? 30) * DAY : Infinity
-  // the round's exhibition: the one it was started for, or else the soonest not yet closed.
   const current =
     data.exhibitions.find((e) => e.number === list?.for) ??
     [...data.exhibitions].reverse().find((e) => ends(e) > now) ??

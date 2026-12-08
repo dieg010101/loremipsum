@@ -4,12 +4,9 @@
 	import { looksLikeEmail } from '$lib/email';
 
 	type Props = {
-		/** what the label says before the field. */
 		label?: string;
-		/** what the sign-up is for, sent with it: "newsletter" or "exhibition-15". */
 		tag?: string;
 		id?: string;
-		/** the button, and what it says while it sends. */
 		button?: string;
 		sending?: string;
 	};
@@ -25,7 +22,6 @@
 	type Status = 'idle' | 'sending' | 'done' | 'already' | 'invalid' | 'failed';
 	const ANSWERS: Status[] = ['done', 'already', 'invalid', 'failed'];
 
-	// without javascript the sign-up comes back as ?signup=<tag>&newsletter=<answer>.
 	const answer = () => {
 		const params = page.url.searchParams;
 		const said = params.get('newsletter');
@@ -109,7 +105,6 @@
 		>
 	</span>
 	<input type="hidden" name="tag" value={tag} />
-	<!-- bots fill every field; people never see this one. -->
 	<input
 		class="visually-hidden"
 		type="text"

@@ -2,7 +2,6 @@
 	import type { Work } from '$lib/types';
 	import { sp } from '$lib/spaces';
 
-	// on phones a second copy opens in place, so it takes its own id.
 	let { works, id = 'contents' }: { works: Work[]; id?: string } = $props();
 </script>
 

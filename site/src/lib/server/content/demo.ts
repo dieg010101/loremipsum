@@ -15,9 +15,6 @@ import {
 } from '../demo/content';
 import type { ContentSource } from './source';
 
-// the content is the figma's, but what visitors write is real: it goes to the sheet
-// like everywhere else, and shows after the demo's own lines once approved.
-
 const allWorks = () =>
 	EXHIBITIONS.filter((e) => e.status === 'open').flatMap((e) => e.chapters.flatMap((c) => c.works));
 
@@ -26,7 +23,6 @@ export const demo: ContentSource = {
 
 	settings: async () => SETTINGS,
 
-	// the demo leaves the box empty, so it shows the sentence the site writes itself.
 	home: async () => [],
 
 	updated: async () => UPDATED,

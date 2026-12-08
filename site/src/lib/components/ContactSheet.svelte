@@ -1,7 +1,6 @@
 <script lang="ts">
 	import type { Work } from '$lib/types';
 
-	// every work at a glance: small, uncropped, in a row that wraps.
 	let { works }: { works: Work[] } = $props();
 </script>
 

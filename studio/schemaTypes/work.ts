@@ -22,7 +22,6 @@ const SALE = [
 
 type Parent = {medium?: string; kind?: string; inStore?: boolean}
 
-/** shown only when the work is in this medium. */
 const only =
   (medium: string) =>
   ({document}: {document?: Record<string, unknown>}) =>
@@ -92,7 +91,6 @@ export const work = defineType({
       description: 'Optional. A line or two, shown with the label on phones and in the text version.',
     }),
 
-    // ---------------------------------------------------------------- media
     defineField({
       name: 'image',
       type: 'artImage',
@@ -290,7 +288,6 @@ export const work = defineType({
       ],
     }),
 
-    // ----------------------------------------------------------------- sale
     defineField({
       name: 'sale',
       type: 'object',
@@ -373,6 +370,15 @@ export const work = defineType({
           initialValue: 'other',
           hidden: ({parent}) => !parent?.inStore,
         }),
+        defineField({
+          name: 'image',
+          type: 'image',
+          title: 'Webstore picture',
+          description: 'Optional: shown in the webstore list instead of the main image (a cover, one piece of a set). The work’s page keeps the main image.',
+          options: {hotspot: false},
+          fields: [defineField({name: 'alt', type: 'string', title: 'Description', description: 'What the picture shows, for people who can’t see it.'})],
+          hidden: ({parent}) => !parent?.inStore,
+        }),
         defineField({name: 'size', type: 'string', description: 'Optional: "82 × 82 cm".', hidden: ({parent}) => !parent?.inStore}),
         defineField({name: 'edition', type: 'string', description: 'Optional.', hidden: ({parent}) => !parent?.inStore}),
         defineField({
@@ -391,7 +397,6 @@ export const work = defineType({
       ],
     }),
 
-    // --------------------------------------------------------------- record
     defineField({
       name: 'record',
       type: 'object',

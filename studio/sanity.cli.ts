@@ -6,6 +6,5 @@ export default defineCliConfig({
     projectId: 'd6hlyvrq',
     dataset: 'production'
   },
-  // the studio lives at https://loremipsumcms.sanity.studio: npx sanity deploy.
   deployment: {appId: 'of2yp4bz0jt0gxncb4wismw4', autoUpdates: true},
 })

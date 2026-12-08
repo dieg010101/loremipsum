@@ -12,8 +12,6 @@ export default defineConfig({
   title: 'Lorem Ipsum',
   projectId: 'd6hlyvrq',
   dataset: 'production',
-  // Today first: what's on and what's left to do. Vision (raw queries) only when
-  // running the studio locally.
   tools: (prev) => [todayTool, ...prev],
   plugins: [structureTool({structure: deskStructure}), preview, ...(isDev ? [visionTool()] : [])],
   schema: {

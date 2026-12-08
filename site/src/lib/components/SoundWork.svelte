@@ -9,8 +9,6 @@
 	import Tape from './Tape.svelte';
 	import { claim, position, release } from '$lib/media-session';
 
-	// the player is text. it keeps playing while you scroll, until you press pause;
-	// once it's out of sight a bar bottom left says what's playing.
 	type Props = {
 		sound: NonNullable<Work['sound']>;
 		title: string;
@@ -29,7 +27,6 @@
 	let words = $state(false);
 	let inView = $state(true);
 
-	// recordings can report an infinite duration: trust the label then.
 	const total = $derived(Number.isFinite(duration) && duration > 0 ? duration : sound.duration);
 	const type = $derived(sound.download ? extension(sound.download.url, 'mp3') : 'mp3');
 

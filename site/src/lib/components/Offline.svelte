@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	// the pages you've opened are kept by the service worker, so the site still
-	// works offline; this just says so.
 	let offline = $state(false);
 
 	onMount(() => {

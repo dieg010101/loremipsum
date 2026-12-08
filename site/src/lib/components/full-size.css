@@ -1,5 +1,4 @@
 @layer components {
-	/* a modal <dialog>, the whole screen, white. */
 	.full {
 		position: fixed;
 		inset: 0;
@@ -18,7 +17,6 @@
 	.full::backdrop {
 		background: var(--white);
 	}
-	/* 38px clear above and below: the caption and the links live in that margin. */
 	.full__stage {
 		position: absolute;
 		inset: 38px 0;

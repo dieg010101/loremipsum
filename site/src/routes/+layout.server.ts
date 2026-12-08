@@ -5,7 +5,6 @@ import { content } from '$lib/server/content';
 import { dayStatus, nextLabel, timeline } from '$lib/format';
 import type { LayoutServerLoad } from './$types';
 
-/** the password page's own pages: no header, no footer, and nothing about exhibitions. */
 const BARE_ROUTES = new Set(['/closed', '/enter']);
 
 export const load: LayoutServerLoad = async ({ locals, route }) => {

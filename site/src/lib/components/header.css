@@ -6,13 +6,11 @@
 	}
 
 	.header__nav {
-		/* the name on its own line, then the five links, one to a column. */
 		row-gap: 0;
 	}
 	.header__item--home {
 		grid-column: 1 / -1;
 	}
-	/* the name: black and bold, never a blue link. it still goes home. */
 	.header__item--home,
 	.header__item--home a,
 	.header__item--home a:visited {
@@ -23,7 +21,6 @@
 	.header__item--home a:hover {
 		text-decoration: underline;
 	}
-	/* where you are: bold black, no underline, the same as the filters. */
 	.header__nav [aria-current] {
 		font-weight: 700;
 	}
@@ -42,8 +39,6 @@
 	}
 
 	@media (max-width: 759px) {
-		/* the name, then the five links on one line. a phone too narrow for them wraps
-		   between links, never inside one. */
 		.header__nav {
 			display: flex;
 			flex-wrap: wrap;

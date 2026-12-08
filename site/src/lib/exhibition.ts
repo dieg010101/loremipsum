@@ -6,14 +6,8 @@ export const SITE = 'loremipsum.art';
 
 export const worksOf = (e: Pick<Exhibition, 'chapters'>) => e.chapters.flatMap((c) => c.works);
 
-/** the short address printed in citations. */
 export const shortAddress = (e: Pick<Exhibition, 'number'>) => `${SITE}/e/${e.number}`;
 
-/**
- * the exhibition as a citation in three styles, each with the day it was read
- * ("accessed"), since a web page can change. mla 9 leaves out https://; chicago and
- * bibtex keep it.
- */
 export function citation(e: Pick<Exhibition, 'number' | 'title' | 'opens'>, accessed: Date) {
 	const url = `https://${shortAddress(e)}`;
 	return {
@@ -34,7 +28,6 @@ export function citation(e: Pick<Exhibition, 'number' | 'title' | 'opens'>, acce
 }
 export type CiteStyle = keyof ReturnType<typeof citation>;
 
-/** a fair guess at how long it takes to see and read everything, to the nearest five minutes. */
 export function minutesToSee(works: Work[]) {
 	const minutes = works.reduce((sum, w) => {
 		switch (w.medium) {
@@ -53,14 +46,12 @@ export function minutesToSee(works: Work[]) {
 	return Math.max(5, Math.round(minutes / 5) * 5);
 }
 
-// "an essay, 2,900 words": the label says the whole length; the excerpt may be all we have.
 function wordsIn(w: Work) {
 	const m = w.lines.join(' ').match(/([\d,]+) words/);
 	if (m) return Number(m[1].replace(/,/g, ''));
 	return w.text ? wordCount(w.text.paragraphs) + (w.text.moreWords ?? 0) : 0;
 }
 
-/** every file in the exhibition, named for the zip: "1.2 sed do eiusmod.jpg". */
 export function zipEntries(e: Exhibition) {
 	const entries: { name: string; url: string }[] = [];
 	const ext = (url: string, fallback: string) =>
@@ -74,7 +65,6 @@ export function zipEntries(e: Exhibition) {
 		if (w.text?.pdf) entries.push({ name: `${base}.pdf`, url: w.text.pdf.url });
 		if (w.pdf) entries.push({ name: `${base}.pdf`, url: w.pdf.file.url });
 	}
-	// "every label": the whole exhibition as text, from the site itself.
 	entries.push({ name: 'labels and texts.txt', url: `/exhibitions/${e.number}/exhibition.txt` });
 	if (e.files.list) entries.push({ name: 'list of works.pdf', url: e.files.list.url });
 	if (e.files.pressRelease)
@@ -82,7 +72,6 @@ export function zipEntries(e: Exhibition) {
 	return entries;
 }
 
-/** the whole exhibition as one text file: every label, every text. */
 export function exhibitionText(e: Exhibition, origin: string) {
 	const lines: string[] = [];
 	const rule = '-'.repeat(72);

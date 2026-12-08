@@ -2,8 +2,6 @@ import {CogIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {instagramHandle} from './shared'
 
-// everything here has a sensible default on the site, so nothing but the email is required.
-// one tab per place on the site, so each field is where you'd look for it.
 export const siteSettings = defineType({
   name: 'siteSettings',
   title: 'Site settings',

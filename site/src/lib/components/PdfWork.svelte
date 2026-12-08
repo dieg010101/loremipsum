@@ -7,7 +7,6 @@
 	import { downloadWithProgress, megabytes, saveAs } from '$lib/download';
 	import Picture from './Picture.svelte';
 
-	// a book as a pdf: its cover, then read it here (page by page) or download it.
 	let { pdf, artist }: { pdf: NonNullable<Work['pdf']>; artist: string } = $props();
 
 	type Reader = { pages: number; page: number; render: (n: number) => Promise<void> };
@@ -20,14 +19,11 @@
 	let book: HTMLElement | undefined = $state();
 	let nextButton: HTMLButtonElement | undefined = $state();
 
-	// just the words, like "download as pdf" on an essay: the reader already shows the pages.
 	const download = 'download the pdf';
 
-	// saved under the book's title, not the file's name in the cdn.
 	const name = $derived(`${pdf.title || 'book'}.pdf`);
 	const saveHref = $derived(saveAs(pdf.file.url, name));
 
-	// "downloading… 1.2 of 3 mb" while it comes in; the plain link if that can't work.
 	let progress: string | null = $state(null);
 	async function save(event: MouseEvent) {
 		if (progress !== null || event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -46,7 +42,6 @@
 		}
 	}
 
-	// pdf.js is only fetched when someone asks to read here.
 	async function read() {
 		reading = true;
 		loading = true;
@@ -72,8 +67,6 @@
 			reader = { pages: doc.numPages, page: 1, render };
 			loading = false;
 			await render(1);
-			// the first page is the cover again: bring the page count and its arrows
-			// into view, and put the keyboard on "next", so it's plain the book is open.
 			await tick();
 			book?.scrollIntoView({ block: 'nearest' });
 			nextButton?.focus({ preventScroll: true });
@@ -84,7 +77,6 @@
 		}
 	}
 
-	// ← and → turn the pages while the book has the keyboard.
 	function onkeydown(event: KeyboardEvent) {
 		if (!reader || event.metaKey || event.ctrlKey || event.altKey) return;
 		if (event.key === 'ArrowLeft') go(-1);
@@ -123,7 +115,6 @@
 				maxHeight={620}
 			/>
 		{:else}
-			<!-- no cover image yet: a plain cover, set like the book's. -->
 			<div class="pdf__cover" aria-label="the cover of {pdf.title}">
 				<span class="pdf__cover-title">{pdf.title}</span>
 				<span class="pdf__cover-square"></span>

@@ -14,7 +14,6 @@
 	.post__byline {
 		margin-top: 12px;
 	}
-	/* "download as pdf", "read in italiano": each stays on one line. */
 	.post__byline a {
 		white-space: nowrap;
 	}

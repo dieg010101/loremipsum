@@ -6,13 +6,8 @@ import {
   type DocumentLocationResolver,
 } from 'sanity/presentation'
 
-// the "Preview" tab: the site beside the editor, with drafts in it. the site lets
-// only this studio in (see site/src/lib/server/preview.ts).
-
-/** the site the preview tab shows. `SANITY_STUDIO_PREVIEW_URL=http://localhost:5173` for a local site. */
 export const SITE_URL = process.env.SANITY_STUDIO_PREVIEW_URL || 'https://loremipsum-49z.pages.dev'
 
-// "used on": where a document shows up on the site, worked out live from the content.
 const usedOn =
   (
     query: string,
@@ -37,7 +32,6 @@ export const preview = presentationTool({
     'http://localhost:*',
   ],
   resolve: {
-    // the page you're on opens its document beside it.
     mainDocuments: defineDocuments([
       {route: '/', filter: `_id == "homePage"`},
       {route: '/about', filter: `_id == "aboutPage"`},

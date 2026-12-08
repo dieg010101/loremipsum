@@ -1,7 +1,4 @@
-/* what goes on the password page's card: the letter on /closed; on /enter (the way in
-   without javascript) the statement, then a field and a button. */
 @layer components {
-	/* the letter reads as a letter: from the left, a blank line between paragraphs. */
 	.gate-letter {
 		width: 100%;
 		text-align: left;
@@ -34,7 +31,6 @@
 		min-height: 1.5em;
 	}
 
-	/* the way back: there, but quiet. */
 	.gate-quiet,
 	.gate-quiet:visited {
 		color: var(--black);
@@ -44,7 +40,6 @@
 		text-decoration: underline;
 	}
 
-	/* phones zoom into any field set smaller than 16px. */
 	@media (pointer: coarse) {
 		.gate-field {
 			font-size: max(16px, 1em);

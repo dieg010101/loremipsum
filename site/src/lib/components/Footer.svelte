@@ -11,7 +11,6 @@
 	const lang = $derived((page.data.lang ?? 'en') as Language);
 	const updated = $derived(page.data.updated ? formatDate(page.data.updated) : null);
 
-	// the same page in another language: english drops the parameter.
 	function inLanguage(l: Language) {
 		const url = new URL(page.url);
 		if (l === 'en') url.searchParams.delete('lang');
@@ -32,7 +31,6 @@
 {/snippet}
 
 <footer class="footer">
-	<!-- the signature delimiter, "-- ", as in an email. -->
 	<p>--&nbsp;</p>
 	<p class="strong">lorem ipsum art group</p>
 	<p>
@@ -55,27 +53,26 @@
 				read this site in: {@render languages()}
 			</p>{/if}
 		<p class="desktop-only">
-			<a href="/rss.xml">rss</a>{sp(2)}<a href="/calendar">calendar (.ics)</a>{sp(2)}<a
+			<a href="/rss.xml" data-sveltekit-reload>rss</a>{sp(2)}<a
 				href={plainText}
 				rel="alternate"
-				type="text/plain">plain text version of this page</a
+				type="text/plain"
+				>plain text version of this page</a
 			>{sp(2)}<a href="/privacy">privacy</a>{sp(2)}<a href={instagram} rel="noopener">instagram</a
 			>{sp(2)}<a href="/contact">contact</a>
 		</p>
 		<p class="desktop-only">
-			{#if updated}this page was last changed on {updated}.{' '}{/if}no cookies, no trackers, no
-			analytics.
+			{#if updated}this page was last changed on {updated}.{/if}
 		</p>
 
-		<!-- wider gaps and a taller press than on a computer: these are for thumbs. -->
 		<p class="mobile-only footer__taps">
-			<a href="/rss.xml">rss</a>{sp(5)}<a href="/privacy">privacy</a>{sp(5)}<a href="/contact"
-				>contact</a
+			<a href="/rss.xml" data-sveltekit-reload>rss</a>{sp(5)}<a href="/privacy">privacy</a>{sp(5)}<a
+				href="/contact">contact</a
 			>{sp(5)}<a href={instagram} rel="noopener">instagram</a>
 		</p>
 		{#if TRANSLATED.length > 1}<p class="mobile-only">{@render languages()}</p>{/if}
 		<p class="mobile-only">
-			{#if updated}last changed {updated}.{' '}{/if}no cookies.
+			{#if updated}last changed {updated}.{/if}
 		</p>
 	</div>
 </footer>

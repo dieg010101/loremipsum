@@ -6,12 +6,8 @@
 
 	type Props = {
 		work: Work;
-		/** opens the image at full size; without it, "full size" links to the file. */
 		onfull?: () => void;
-		/** on the work's own page, "details for the record" opens and closes in place. */
 		ontogglerecord?: () => void;
-		/** on the work's own page the label starts with the artist, like a wall label;
-		    the number is in the line above. */
 		artist?: boolean;
 	};
 

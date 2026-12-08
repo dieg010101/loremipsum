@@ -1,3 +1,4 @@
+import { sortName } from '$lib/names';
 import type { Work } from '$lib/types';
 
 export const SHOW = [
@@ -43,7 +44,9 @@ export function apply(items: Work[], f: Filters) {
 	if (f.sort === 'price') return [...shown].sort((a, b) => amount(a) - amount(b));
 	if (f.sort === 'artist')
 		return [...shown].sort(
-			(a, b) => collator.compare(a.artist.name, b.artist.name) || collator.compare(a.title, b.title)
+			(a, b) =>
+				collator.compare(sortName(a.artist), sortName(b.artist)) ||
+				collator.compare(a.title, b.title)
 		);
 	return shown;
 }

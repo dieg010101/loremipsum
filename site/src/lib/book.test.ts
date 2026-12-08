@@ -23,10 +23,10 @@ describe('citation', () => {
 	const read = new Date('2026-11-10T12:00:00+01:00');
 	it('cites in mla, chicago and bibtex, with the day it was read', () => {
 		expect(citation(e, read).mla).toBe(
-			'lorem ipsum art group. thinking for way too long. Online exhibition 14, 1 Nov. 2026, loremipsum.art/e/14. Accessed 10 Nov. 2026.'
+			'lorem ipsum art group. thinking for way too long. Online exhibition 14, 1 Nov. 2026, loremipsum.gallery/e/14. Accessed 10 Nov. 2026.'
 		);
 		expect(citation(e, read).chicago).toBe(
-			'lorem ipsum art group. “thinking for way too long.” Online exhibition 14, November 1, 2026. Accessed November 10, 2026. https://loremipsum.art/e/14.'
+			'lorem ipsum art group. “thinking for way too long.” Online exhibition 14, November 1, 2026. Accessed November 10, 2026. https://loremipsum.gallery/e/14.'
 		);
 		expect(citation(e, read).bibtex).toContain('author = {{lorem ipsum art group}}');
 		expect(citation(e, read).bibtex).toContain('urldate = {2026-11-10}');

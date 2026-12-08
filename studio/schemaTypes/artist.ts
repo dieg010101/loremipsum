@@ -15,6 +15,13 @@ export const artist = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
+      name: 'sortName',
+      type: 'string',
+      title: 'Sort as',
+      description:
+        'Surname first, as in an index (Chicago style): "Castellanos de León, Roma", "La Cava, Katie". The index and the webstore go in this order. Left empty, the last word of the name is used.',
+    }),
+    defineField({
       name: 'slug',
       type: 'slug',
       description: 'For the index. Press "Generate".',
@@ -47,6 +54,9 @@ export const artist = defineType({
       validation: (r) => r.custom(instagramHandle),
     }),
   ],
-  orderings: [{title: 'Name', name: 'nameAsc', by: [{field: 'name', direction: 'asc'}]}],
+  orderings: [
+    {title: 'Surname', name: 'sortAsc', by: [{field: 'sortName', direction: 'asc'}, {field: 'name', direction: 'asc'}]},
+    {title: 'Name', name: 'nameAsc', by: [{field: 'name', direction: 'asc'}]},
+  ],
   preview: {select: {title: 'name'}},
 })

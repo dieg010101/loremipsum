@@ -12,7 +12,8 @@ const row = (r: Partial<Row>): Row =>
 		sale: '',
 		forSale: false,
 		href: '/',
-		...r
+		...r,
+		artistSort: r.artistSort ?? r.artist ?? 'a'
 	}) as Row;
 
 describe('index filters', () => {
@@ -54,5 +55,18 @@ describe('index filters', () => {
 		expect(groups.map((g) => g.key)).toEqual(['a', 'e']);
 		expect(groups[0].rows.map((r) => r.title)).toEqual(['consectetur', 'sed do']);
 		expect(groups[1].rows.map((r) => r.title)).toEqual(['ut labore', 'magna aliqua']);
+	});
+	it('goes by surname when there is a sort name', () => {
+		const rows = [
+			row({
+				artist: 'Roma Castellanos de León',
+				artistSort: 'Castellanos de León, Roma',
+				title: 'a'
+			}),
+			row({ artist: 'Hugo Adrian Marin', artistSort: 'Marin, Hugo Adrian', title: 'b' }),
+			row({ artist: 'Katie La Cava', artistSort: 'La Cava, Katie', title: 'c' })
+		];
+		const groups = group(rows, 'artist');
+		expect(groups.map((g) => g.key)).toEqual(['c', 'l', 'm']);
 	});
 });

@@ -3,7 +3,7 @@ import { googleEventHref, openingText, subscribeHrefs } from './calendar';
 
 describe('calendar links', () => {
 	const e = { number: 15, title: 'nemo enim ipsam', opens: '2026-12-01T10:00:00+01:00' };
-	const link = 'https://loremipsum.art/exhibitions/15';
+	const link = 'https://loremipsum.gallery/exhibitions/15';
 
 	it('fills in google calendar with the opening hour, in utc', () => {
 		const url = new URL(googleEventHref(e, link, 'duis aute, irure dolor'));

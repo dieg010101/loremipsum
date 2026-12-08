@@ -3,6 +3,7 @@ import type { Medium } from '$lib/types';
 export type Row = {
 	key: string;
 	artist: string;
+	artistSort: string;
 	title: string;
 	year: string;
 	medium: Medium;
@@ -68,7 +69,7 @@ export function group(rows: Row[], sort: Sort) {
 	const keyOf = (r: Row): string => {
 		switch (sort) {
 			case 'artist':
-				return fold(r.artist).charAt(0) || '#';
+				return fold(r.artistSort).charAt(0) || '#';
 			case 'title':
 				return fold(r.title).charAt(0) || '#';
 			case 'year':
@@ -81,14 +82,14 @@ export function group(rows: Row[], sort: Sort) {
 		switch (sort) {
 			case 'artist':
 				return (
-					collator.compare(a.artist, b.artist) ||
+					collator.compare(a.artistSort, b.artistSort) ||
 					collator.compare(a.year, b.year) ||
 					collator.compare(a.key, b.key)
 				);
 			case 'title':
 				return collator.compare(a.title, b.title);
 			case 'year':
-				return collator.compare(b.year, a.year) || collator.compare(a.artist, b.artist);
+				return collator.compare(b.year, a.year) || collator.compare(a.artistSort, b.artistSort);
 			case 'exhibition':
 				return (b.exhibition ?? -1) - (a.exhibition ?? -1) || collator.compare(a.key, b.key);
 		}

@@ -2,7 +2,7 @@ import type { Exhibition, Work } from './types';
 import { citeDate, formatDate, yearOf } from './format';
 import { plain, wordCount } from './rich';
 
-export const SITE = 'loremipsum.art';
+export const SITE = 'loremipsum.gallery';
 
 export const worksOf = (e: Pick<Exhibition, 'chapters'>) => e.chapters.flatMap((c) => c.works);
 

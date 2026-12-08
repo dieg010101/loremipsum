@@ -89,7 +89,7 @@ const WORK = `{
 	note,
 	sale,
 	checkoutUrl,
-	"artist": artist->{ name, "slug": slug.current },
+	"artist": artist->{ name, "slug": slug.current, sortName },
 	"image": image${IMAGE},
 	text{ paragraphs[]{ text, note }, excerpt, "pdf": pdf${FILE}, original },
 	sound{ "src": file.asset->url, duration, sides, transcript, "download": file${FILE} },
@@ -122,7 +122,7 @@ const EXHIBITION_QUERY = defineQuery(`*[_type == "exhibition" && number == $numb
 	"ready": count(chapters[count(works) > 0]) > 0,
 	"chapters": chapters[]{
 		"artist": artist->{
-			_id, name, "slug": slug.current, bio, website, instagram, about
+			_id, name, "slug": slug.current, sortName, bio, website, instagram, about
 		},
 		"works": works[]->${WORK}
 	},
@@ -140,7 +140,7 @@ const WORKS_QUERY =
 	| order(opens desc){
 		number, title,
 		"chapters": chapters[]{
-			"artist": artist->{ name, "slug": slug.current },
+			"artist": artist->{ name, "slug": slug.current, sortName },
 			"works": works[]->${WORK}
 		}
 	}`);

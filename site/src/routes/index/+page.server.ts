@@ -2,6 +2,7 @@ import { content } from '$lib/server/content';
 import { saleText } from '$lib/format';
 import { PAGE_CACHE } from '$lib/server/cache';
 import { workHref } from '$lib/work';
+import { sortName } from '$lib/names';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ setHeaders }) => {
@@ -11,6 +12,7 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
 		rows: works.map((w) => ({
 			key: `${w.exhibition?.number ?? 's'}.${w.index}`,
 			artist: w.artist.name,
+			artistSort: sortName(w.artist),
 			title: w.title,
 			year: w.year,
 			medium: w.medium,

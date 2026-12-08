@@ -8,7 +8,7 @@ describe('calendar', () => {
 				number: 15,
 				title: 'nemo, enim; ipsam',
 				opens: '2026-12-01T10:00:00+01:00',
-				url: 'https://loremipsum.art/exhibitions/15',
+				url: 'https://loremipsum.gallery/exhibitions/15',
 				description: 'x'.repeat(200)
 			}
 		],

@@ -97,7 +97,7 @@ export type StoreInfo = {
 	added: string;
 };
 
-export type ArtistRef = { name: string; slug: string };
+export type ArtistRef = { name: string; slug: string; sortName?: string | null };
 
 export type Chapter = {
 	number: number;

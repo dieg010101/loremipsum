@@ -1,6 +1,6 @@
 import type { ExhibitionSummary, Medium, Sale } from './types';
 
-export const TIME_ZONE = 'Europe/Paris';
+export const TIME_ZONE = 'America/Los_Angeles';
 
 const MONTHS = [
 	'january',
@@ -85,7 +85,7 @@ export function formatTime(iso: string | Date) {
 	const date = new Date(iso);
 	const utcHour = date.getUTCHours() + date.getUTCMinutes() / 60;
 	const offset = (((p.hour + p.minute / 60 - utcHour) % 24) + 24) % 24;
-	const zone = offset === 2 ? 'cest' : 'cet';
+	const zone = offset === 17 ? 'pdt' : 'pst';
 	return `${String(p.hour).padStart(2, '0')}:${String(p.minute).padStart(2, '0')} ${zone}`;
 }
 

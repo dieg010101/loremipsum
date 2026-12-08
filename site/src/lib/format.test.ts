@@ -32,8 +32,9 @@ describe('the now line', () => {
 		).toBe('tomorrow');
 		expect(nextLabel(null, NOW)).toBe('not announced yet');
 	});
-	it('counts days in paris, not utc', () => {
-		expect(dayStatus(e14, new Date('2026-11-02T00:30:00+01:00'))).toBe('day 2 of 30');
+	it('counts days in california, not utc', () => {
+		expect(dayStatus(e14, new Date('2026-11-02T00:30:00-08:00'))).toBe('day 2 of 30');
+		expect(dayStatus(e14, new Date('2026-11-02T07:30:00Z'))).toBe('opened today');
 	});
 });
 

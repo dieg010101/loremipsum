@@ -4,7 +4,6 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 const day = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'})
 
-/** where it is in its life, as the site sees it today. */
 function stage(opens?: string, newFor = 30, chapters?: {works?: unknown[]}[]) {
   if (!opens) return 'no date yet: not on the site'
   const hasWorks = (chapters ?? []).some((c) => (c.works?.length ?? 0) > 0)
@@ -105,7 +104,6 @@ export const exhibition = defineType({
       description: 'How the list of exhibitions credits it, when the artists’ names alone don’t say it right.',
     }),
 
-    // not on the site for now. kept, folded away, so nothing written in them is lost.
     defineField({
       name: 'withLines',
       type: 'text',
@@ -159,13 +157,11 @@ export const exhibition = defineType({
                 'Only this artist’s works are offered. Make the work first under "Works", or with "Create new". Can wait until the exhibition opens.',
               validation: (r) => [
                 r.unique(),
-                // announced: the artist alone is fine. open: every chapter needs its works.
                 r.custom((works, {document}) =>
                   opened(document) && !(works as unknown[] | undefined)?.length
                     ? 'It has opened: add this artist’s works, or take the chapter out.'
                     : true,
                 ),
-                // "create new" from here doesn't fill in the artist: catch a work by someone else.
                 r
                   .custom(async (works, {parent, getClient}) => {
                     const artist = (parent as {artist?: {_ref?: string}})?.artist?._ref
@@ -225,7 +221,6 @@ export const exhibition = defineType({
       ],
     }),
   ],
-  // a new exhibition starts with the next number and a month of being new.
   initialValue: async (_params, {getClient}) => {
     const last = await getClient({apiVersion: '2025-02-19'}).fetch<number | null>(
       `math::max(*[_type == "exhibition" && defined(number)].number)`,

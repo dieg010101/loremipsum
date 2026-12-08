@@ -1,9 +1,6 @@
 import {HomeIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 
-// the words on the home page, in one box: what you write is what the page says.
-// the site doesn't add to it or rearrange it.
-
 type Block = {children?: {text?: string}[]}
 const plain = (blocks: unknown) =>
   ((blocks ?? []) as Block[]).map((b) => (b.children ?? []).map((c) => c.text ?? '').join('')).join(' ')
@@ -21,7 +18,6 @@ export const homePage = defineType({
       description:
         'Exactly as it will read, links and italics included: "lorem ipsum is an online gallery. now showing: thinking for way too long, with …". Select words and use the link button to link them. Left empty, the site writes a sentence on its own from the exhibitions.',
       validation: (r) =>
-        // nothing updates it by itself, so say so when a new exhibition has opened.
         r
           .custom(async (value, {getClient}) => {
             const text = plain(value).toLowerCase()

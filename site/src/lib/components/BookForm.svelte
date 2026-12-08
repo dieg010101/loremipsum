@@ -10,15 +10,12 @@
 	type Result = { error?: string; line?: string; signer?: string; sent?: boolean } | null;
 	let { exhibition, result = null }: { exhibition: number; result?: Result } = $props();
 
-	// the answer, when the form was posted without javascript: read once here so the
-	// server render shows it (effects don't run there), then on every new answer.
 	const answer = () => result;
 	let line = $state(answer()?.line ?? '');
 	let signer = $state(answer()?.signer ?? '');
 	let error: string | null = $state(answer()?.error ?? null);
 	let sent = $state(Boolean(answer()?.sent));
 	let busy = $state(false);
-	// how long the form has been open: a line sent within a few seconds is a bot's.
 	let opened = 0;
 	onMount(() => (opened = Date.now()));
 	let checks = $state(0);

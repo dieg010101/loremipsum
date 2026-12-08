@@ -1,6 +1,3 @@
-// the demo images in static/demo: their size, average colour and weight.
-// placeholders only (low-resolution images from wikipedia); never for the live site.
-
 export const IMAGES = {
 	shotmarilyns: { width: 316, height: 316, color: '#aa8167', label: '6.1 mb' },
 	flowers: { width: 280, height: 281, color: '#6b5c4d', label: '6.1 mb' },

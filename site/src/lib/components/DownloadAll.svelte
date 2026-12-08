@@ -2,8 +2,6 @@
 	import { fileSize } from '$lib/format';
 	import { saveAs } from '$lib/download';
 
-	// "download the exhibition": a ready-made zip if there is one, otherwise the
-	// browser fetches every file and zips them itself, with a progress bar in text.
 	type Entry = { name: string; url: string };
 	type Props = {
 		label: string;
@@ -12,9 +10,7 @@
 		entries: Entry[];
 		filename: string;
 		email: string;
-		/** the size goes in brackets after the link: "(.zip, 210 mb)". */
 		suffix?: boolean;
-		/** the server's zip of the same files: the link's own address, without javascript. */
 		href: string;
 	};
 	let { label, zip, bytes, entries, filename, email, suffix = true, href }: Props = $props();
@@ -25,6 +21,7 @@
 		| { kind: 'ready'; url: string }
 		| { kind: 'failed' };
 	let status: Status = $state({ kind: 'idle' });
+	let fellBack = false;
 
 	const CELLS = 16;
 	const bar = (percent: number) => {
@@ -33,7 +30,6 @@
 	};
 
 	async function make(event: MouseEvent) {
-		// the ready-made one downloads itself; a new tab or "save link as" gets the server's.
 		if (
 			zip ||
 			event.metaKey ||
@@ -52,7 +48,7 @@
 			const total = bytes ?? 0;
 			const counted = async function* () {
 				for (const entry of entries) {
-					const res = await fetch(entry.url);
+					const res = await fetch(entry.url, { cache: 'no-cache' });
 					if (!res.ok || !res.body) throw new Error(`${entry.url}: ${res.status}`);
 					const reader = res.body.getReader();
 					const chunks: Uint8Array[] = [];
@@ -79,6 +75,12 @@
 			a.click();
 		} catch (error) {
 			console.error('zip', error);
+			if (!fellBack) {
+				fellBack = true;
+				status = { kind: 'idle' };
+				location.assign(href);
+				return;
+			}
 			status = { kind: 'failed' };
 		}
 	}

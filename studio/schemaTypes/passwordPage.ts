@@ -1,11 +1,6 @@
 import {LockIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 
-// the password page: before the gallery opens, the site shows only the bow and its card,
-// "lorem ipsum art group is not open yet.", at every address. this document lives at the
-// id "secret.passwordPage": the dataset is public, and sanity never shows a document with
-// a dot in its id to anyone without a token, so the password stays here. (the site reads
-// it with its viewer token; see site/src/lib/server/gate.ts.)
 export const passwordPage = defineType({
   name: 'passwordPage',
   title: 'Password page',

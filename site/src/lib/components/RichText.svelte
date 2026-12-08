@@ -3,10 +3,8 @@
 	import { sp } from '$lib/spaces';
 	import { untranslated } from '$lib/languages';
 
-	// one run of rich text. "\n" inside a span is a line break.
 	let { text }: { text: Rich | null | undefined } = $props();
 
-	// neighbouring spans with the same href are one link ("review in *lorem ipsum*").
 	type Run = { href?: string; strong?: boolean; spans: Span[] };
 	const runs = $derived(
 		(text ?? []).reduce<Run[]>((out, span) => {
@@ -18,7 +16,6 @@
 		}, [])
 	);
 
-	// runs of spaces are kept, as in the figma ("   ·   "); html would collapse them.
 	const lines = (s: Span) => s.text.replace(/ {2,}/g, (run) => sp(run.length)).split('\n');
 	const external = (href: string) => /^https?:\/\//.test(href);
 </script>

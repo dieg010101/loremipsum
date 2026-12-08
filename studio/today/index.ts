@@ -11,9 +11,6 @@ export const WHEN = [
   {title: 'When it closes', value: 'closing'},
 ]
 
-// the checklist on the "Today" tab: one list for every exhibition, written here, ticked
-// there. kept in one private document ("today.checklist": a dot in the id keeps it out of
-// the public dataset), edited live, without drafts, so a tick and an edit never collide.
 export const todayChecklist = defineType({
   name: 'todayChecklist',
   title: 'Checklist',

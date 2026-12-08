@@ -2,8 +2,6 @@
 	import { afterNavigate } from '$app/navigation';
 	import { onMount } from 'svelte';
 
-	// a slow connection is a state too: if the pictures you can see are still on their
-	// way after a second, the bar counts them in. fast connections never see it.
 	const WAIT = 1000;
 
 	let total = $state(0);
@@ -23,7 +21,6 @@
 		timer = setTimeout(() => {
 			const main = document.getElementById('main');
 			if (!main) return;
-			// only what's on screen: a lazy picture further down never starts, so it never counts.
 			const seen = [...main.querySelectorAll('img')].filter((img) => {
 				const box = img.getBoundingClientRect();
 				return box.width > 0 && box.bottom > 0 && box.top < innerHeight;

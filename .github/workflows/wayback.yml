@@ -1,6 +1,3 @@
-# a copy of one exhibition in the wayback machine, when you say so: actions →
-# wayback → run workflow. once when it has opened and looks right, once when it
-# closes (its days are over and the visitors' book is done). see site/scripts/wayback.mjs.
 name: wayback
 
 on:

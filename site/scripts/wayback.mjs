@@ -1,15 +1,3 @@
-// saves one exhibition to the wayback machine (web.archive.org), when you say so:
-// github → actions → "wayback" → run workflow, with the exhibition's number and
-// "opened" or "closed". (run by .github/workflows/wayback.yml; `--dry-run` only lists.)
-//
-// what it saves: the exhibition page, every work's page, the visitors' book, the text
-// version, and every link out of them (artists' sites, website works): those are what
-// disappear first. the run's page lists a link to every copy.
-//
-// with ARCHIVE_ACCESS_KEY and ARCHIVE_SECRET_KEY (free, archive.org/account/s3.php) the
-// archive takes each page as a job and says when it's done; without them it's the same
-// as pasting each address into web.archive.org/save, which is slower and refuses more.
-
 const SITE = (process.env.SITE_URL || 'https://loremipsum-49z.pages.dev').replace(/\/$/, '');
 const n = Number(process.env.EXHIBITION);
 const moment = process.env.MOMENT;
@@ -26,7 +14,6 @@ if (!Number.isInteger(n) || n < 1)
 if (!['opened', 'closed'].includes(moment))
 	throw new Error(`moment is "opened" or "closed", not "${moment}"`);
 
-// links that aren't pages worth keeping on their own.
 const SKIP =
 	/^(mailto:|tel:|#)|web\.archive\.org|(instagram|facebook|tiktok|threads|x|twitter)\.(com|net)\/|cdn\.sanity\.io|challenges\.cloudflare\.com|\.(zip|ics)(\?|$)/;
 

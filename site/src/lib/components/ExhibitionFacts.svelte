@@ -20,19 +20,21 @@
 	const stillNew = $derived(newUntil(e) >= now);
 </script>
 
-<!-- the facts under the title, on the six-column grid. -->
 <div class="facts grid desktop-only">
 	<p>
 		<span class="strong">dates</span><br />opened {formatDate(e.opens)}<br />{#if stillNew}new until {formatDate(
 				newUntil(e),
 				false
-			)},<br />then open for good{:else}open for good{/if}<br /><a
+			)},<br />then open for good{:else}open for good{/if}
+		<!-- "add to calendar": off for now.
+		<br /><a
 			href="/exhibitions/{e.number}/calendar.ics"
+			data-sveltekit-reload
 			title="a calendar file: opens in apple, google or outlook calendar">add to calendar (.ics)</a
 		>
+		-->
 	</p>
-	<!-- "with" and "languages": off for now. the contents list already says who and what,
-	     and there is one language until the translations come. bring them back from here.
+	<!-- "with" and "languages": off for now.
 	<p>
 		<span class="strong">with</span><br />{#each e.withLines.split('\n') as line, i (i)}{#if i}<br
 				/>{/if}{line}{/each}
@@ -42,7 +44,8 @@
 	<!-- <p><span class="strong">languages</span><br /><RichText text={e.languages} /></p> -->
 	<p>
 		<span class="strong">also available as</span><br /><a
-			href="/exhibitions/{e.number}/exhibition.txt">one long text file (.txt)</a
+			href="/exhibitions/{e.number}/exhibition.txt"
+			data-sveltekit-reload>one long text file (.txt)</a
 		>{#if e.files.pdf}<br /><a href={e.files.pdf.url}
 				>a pdf{e.files.pdf.pages
 					? `, ${e.files.pdf.pages} pages`

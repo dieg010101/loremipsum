@@ -4,7 +4,6 @@
 	import type { Work } from '$lib/types';
 	import { sp } from '$lib/spaces';
 
-	// a website, running in a frame of its own. it can't reach the page around it.
 	let { website, title }: { website: NonNullable<Work['website']>; title: string } = $props();
 
 	let loaded = $state(false);
@@ -16,8 +15,6 @@
 	});
 
 	const run = $derived(!phone || anyway);
-	// Studio runs on a separate Pages hostname. Keep gallery-hosted frames on the
-	// current host so the frame uses the same preview or password session.
 	const galleryWorks = 'https://loremipsum.gallery/works/';
 	const frameUrl = $derived(
 		website.url.startsWith(galleryWorks)
@@ -47,7 +44,6 @@
 		{/if}
 	</div>
 {/if}
-<!-- on a phone, until "open it anyway": no empty box, just these two lines. -->
 <p class="media-controls" class:media-controls--alone={!run}>
 	{#if !run}this one needs a computer.<br /><button
 			class="link-button nowrap"

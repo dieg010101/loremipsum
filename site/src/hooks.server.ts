@@ -27,7 +27,6 @@ export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.lang = lang;
 	event.locals.preview = await readPreview(event.cookies);
 
-	// the password page (see $lib/server/gate). the studio's preview always gets in.
 	const gate = await readGate();
 	const inside = !gate.on || !!event.locals.preview || (await hasPassword(event.cookies, gate));
 	event.locals.gate = gate.on ? { inside } : null;
@@ -39,8 +38,6 @@ export const handle: Handle = async ({ event, resolve }) => {
 			});
 		if (event.request.method !== 'GET' && event.request.method !== 'HEAD')
 			return new Response('not open yet.', { status: 403, headers: NO_STORE });
-		// every other address shows the card, where it was asked for: "/" as itself,
-		// anything else as not found. the query is kept (a newsletter answer comes back in it).
 		const card = new URL(`/closed${search}`, event.url);
 		card.searchParams.set('to', pathname + search);
 		const shown = await event.fetch(card, { headers: { accept: 'text/html' } });
@@ -56,8 +53,6 @@ export const handle: Handle = async ({ event, resolve }) => {
 	response.headers.set('x-content-type-options', 'nosniff');
 	response.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
 	response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
-	// while the site is closed nothing is cached: a page someone with the password sees
-	// must never be kept at the edge and handed to the next visitor.
 	if (gate.on) for (const [k, v] of Object.entries(NO_STORE)) response.headers.set(k, v);
 	if (event.locals.preview) {
 		response.headers.set('cache-control', 'private, no-store');

@@ -74,7 +74,6 @@
 		.store__item--more {
 			display: none;
 		}
-		/* the same gap as between two rows of the grid. */
 		.store__more {
 			margin-top: 45px;
 			padding-inline: var(--margin);

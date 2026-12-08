@@ -90,8 +90,6 @@
 						/>
 					{/if}
 				</a>
-				<!-- a wall label. the price is its own line, at the foot of the cell, so prices
-				     in a row line up even when one medium wraps and the other doesn't. -->
 				<div class="store__caption">
 					<p>
 						<strong>{work.artist.name}</strong><br /><a href="/webstore/{work.store?.slug}"

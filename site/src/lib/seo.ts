@@ -1,10 +1,5 @@
 import type { Exhibition, JournalPost, Work } from './types';
 
-/**
- * what search engines read about a page (schema.org, as json-ld): who we are, what
- * an exhibition is and when, what a work is and who made it, what's for sale.
- * addresses are made whole with the site's own origin.
- */
 type Thing = Record<string, unknown>;
 
 const NAME = 'lorem ipsum art group';
@@ -61,7 +56,6 @@ const KIND: Record<Work['medium'], string> = {
 	website: 'WebSite'
 };
 
-/** a work, wherever it is shown; `url` is the page it's on. */
 export function artwork(origin: string, work: Work, url: string): Thing {
 	const image = whole(origin, work.image?.src);
 	const thing: Thing = {
@@ -83,7 +77,6 @@ export function artwork(origin: string, work: Work, url: string): Thing {
 				}
 			: {})
 	};
-	// sound and video: where the file is and how long it runs.
 	const media = work.video ?? work.sound;
 	if (media) {
 		thing.contentUrl = whole(origin, media.src);
@@ -97,7 +90,6 @@ export function artwork(origin: string, work: Work, url: string): Thing {
 	return thing;
 }
 
-/** a webstore piece: the work, plus its price when it has one. */
 export function product(origin: string, work: Work, url: string): Thing {
 	const sale = work.sale;
 	const availability =
@@ -153,7 +145,6 @@ export function article(origin: string, post: JournalPost, description: string):
 	};
 }
 
-/** 723 → "PT12M3S". */
 export function isoDuration(seconds: number) {
 	const s = Math.round(seconds);
 	const h = Math.floor(s / 3600);
@@ -161,6 +152,5 @@ export function isoDuration(seconds: number) {
 	return `PT${h ? `${h}H` : ''}${m ? `${m}M` : ''}${s % 60 || !(h || m) ? `${s % 60}S` : ''}`;
 }
 
-/** json-ld for a <script> tag: nothing in it can close the tag early. */
 export const jsonld = (thing: Thing) =>
 	`<script type="application/ld+json">${JSON.stringify(thing).replace(/</g, '\\u003c')}</script>`;

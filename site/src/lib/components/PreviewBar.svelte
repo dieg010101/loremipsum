@@ -5,8 +5,6 @@
 	import { formatDate } from '$lib/format';
 	import { DOT } from '$lib/spaces';
 
-	// only in the studio's preview tab: says that drafts are showing, lets you see an
-	// exhibition as on its opening day, and keeps the studio and the page in step.
 	type Preview = NonNullable<App.PageData['preview']>;
 	let { preview }: { preview: Preview } = $props();
 
@@ -17,9 +15,6 @@
 	const asOf = (iso: string) =>
 		`/preview/as-of?at=${encodeURIComponent(new Date(Date.parse(iso) + 60_000).toISOString())}&to=`;
 
-	// the studio's side: clicking a marked element opens its field there, edits show
-	// up here as they're made, and the address follows along both ways.
-	// changes arrive in bursts (typing): fetch once they settle.
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	const again = () =>
 		new Promise<void>((done) => {
@@ -48,12 +43,9 @@
 						else goto(update.url, { replaceState: update.type === 'replace' });
 					}
 				},
-				// an edit in the studio: fetch the page's data again, no reload.
 				refresh: (payload) => (payload.source === 'mutation' ? again() : false)
 			});
 		});
-		// the studio doesn't announce a discarded draft or a deleted document, so the page
-		// also listens to sanity itself, while it's in preview.
 		let sub: { unsubscribe: () => void } | undefined;
 		import('@sanity/client').then(({ createClient }) => {
 			if (gone) return;

@@ -5,8 +5,6 @@
 	import { askHref, buyHref } from '$lib/work';
 	import RichText from './RichText.svelte';
 
-	// the label on a phone: under the work. a wall label, like desktop's and the webstore's:
-	// the number, the artist in bold, title and year, the lines, then the note and the price.
 	let { work, onfull }: { work: Work; onfull?: () => void } = $props();
 
 	const actions = $derived(saleActions(work.sale));

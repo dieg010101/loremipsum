@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import html from '../app.html?raw';
 import config from '../../svelte.config.js?raw';
 
-// the inline script in app.html runs only if its exact hash is in the csp.
 describe('csp', () => {
 	it('allows every inline script in app.html by its hash', async () => {
 		const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);

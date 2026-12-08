@@ -1,6 +1,4 @@
 @layer components {
-	/* video and websites: a box in the work's proportions, as large as the column
-	   allows and no taller than the tallest image. */
 	.media-box {
 		position: relative;
 		width: min(100%, var(--max-height, 620px) * var(--ratio));
@@ -34,19 +32,15 @@
 		margin-top: 10px;
 	}
 
-	/* the tape, for sound and video. */
 	.tape {
 		font-family: var(--mono);
-		/* one line; on the narrowest screen "rewind" drops below rather than run off. */
 		white-space: pre-wrap;
 	}
 	.tape__bar {
 		cursor: pointer;
-		/* drag along it sideways; the page still scrolls up and down. */
 		touch-action: pan-y;
 		user-select: none;
 	}
-	/* the line stays a line of text, but each control takes a press 24px tall. */
 	.tape .link-button,
 	.tape__bar {
 		position: relative;
@@ -72,9 +66,7 @@
 		margin-top: 18px;
 	}
 
-	/* an essay: three columns of text, notes in the fourth. */
 	.essay {
-		/* three columns of text and one of notes, in the four the work gets. */
 		--essay-width: calc((100% - 3 * var(--gutter)) * 3 / 4 + 2 * var(--gutter));
 		--note-width: calc((100% - 3 * var(--gutter)) / 4);
 	}
@@ -106,7 +98,6 @@
 		margin-top: 18px;
 	}
 
-	/* a book. the page arrows are one character each, but take a press 24px square. */
 	.pdf__pager .link-button {
 		position: relative;
 	}
@@ -167,13 +158,11 @@
 		line-height: 1.29;
 	}
 
-	/* a website that needs a computer, on a phone: two short lines instead of an empty box. */
 	.media-controls--alone {
 		margin-top: 0;
 	}
 
 	@media (max-width: 759px) {
-		/* the essay's title reads as a work title, under the artist's 32px name. */
 		.essay__title {
 			font-size: var(--statement);
 			line-height: var(--statement-lh);

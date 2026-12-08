@@ -1,6 +1,4 @@
 <script lang="ts">
-	// only for someone who came in with the password while the site is closed: says
-	// that visitors see the card, and lets you lock this browser again.
 </script>
 
 <form class="bar bar--gate" method="post" action="/enter?/leave" data-sveltekit-reload>

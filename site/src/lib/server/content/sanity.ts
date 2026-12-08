@@ -32,18 +32,14 @@ const API_VERSION = '2025-02-19';
 let clients: { read: SanityClient } | null = null;
 let previewClients: { read: SanityClient } | null = null;
 
-/** the studio's preview tab is looking at this request (see $lib/server/preview). */
 function preview() {
 	try {
 		return getRequestEvent().locals.preview ?? null;
 	} catch {
-		return null; // outside a request (tests, scripts).
+		return null;
 	}
 }
 
-// the site only reads sanity: published content, through the cdn, with no token.
-// what visitors send goes to the sheet (see backend.ts). in preview it reads drafts
-// too, fresh, with a viewer token that never leaves the server.
 function sanity() {
 	if (preview())
 		return (previewClients ??= {
@@ -68,11 +64,7 @@ function sanity() {
 	return clients;
 }
 
-/** "now" for queries: sanity's own clock, unless preview has moved it. a fixed null
- *  keeps the published queries the same every time, so the cdn can keep them. */
 const clock = () => ({ now: preview()?.asOf ?? null });
-
-// ---------------------------------------------------------------- projections
 
 const FILE = `{ "url": asset->url, "bytes": asset->size, pages }`;
 
@@ -153,17 +145,18 @@ const WORKS_QUERY =
 		}
 	}`);
 
-// a work in an exhibition goes on sale when that exhibition opens, not before: either
-// it's in no exhibition at all (a webstore piece), or in one that has opened.
 const ON_SALE = `(
 	count(*[_type == "exhibition" && references(^._id)]) == 0 ||
 	count(*[_type == "exhibition" && references(^._id) && opens <= coalesce($now, now())]) > 0
 )`;
 
+// The webstore list shows the work's own webstore picture when it has one (a cover, a single piece of a set),
+// otherwise its main image. The work's own page keeps the main image.
 const STORE_QUERY =
 	defineQuery(`*[_type == "work" && store.inStore == true && defined(store.slug.current) && ${ON_SALE}]
 	| order(coalesce(store.added, _createdAt) desc){
 		...${WORK},
+		"image": coalesce(store.image, image)${IMAGE},
 		"in": *[_type == "exhibition" && references(^._id)] | order(opens asc)[0]{ number, title }
 	}`);
 
@@ -197,15 +190,12 @@ const UPDATED_QUERY = defineQuery(
 	`*[_type in ["exhibition", "work", "artist", "journalEntry", "homePage", "aboutPage", "privacyPage", "siteSettings"]] | order(_updatedAt desc)[0]._updatedAt`
 );
 
-// ------------------------------------------------------------------- mapping
-
 type Block = {
 	_type: string;
 	children?: { _type: string; text?: string; marks?: string[] }[];
 	markDefs?: { _key: string; _type: string; href?: string }[];
 };
 
-/** portable text paragraphs to rich text, one per block. */
 export function toParagraphs(blocks: Block[] | null | undefined): Rich[] {
 	return (blocks ?? [])
 		.filter((b) => b._type === 'block')
@@ -223,7 +213,6 @@ export function toParagraphs(blocks: Block[] | null | undefined): Rich[] {
 		);
 }
 
-/** a short rich field: its blocks, joined by line breaks. */
 export function toRich(blocks: Block[] | null | undefined): Rich {
 	const paragraphs = toParagraphs(blocks);
 	return paragraphs.flatMap((p, i) => (i ? [{ text: '\n' }, ...p] : p));
@@ -262,7 +251,6 @@ function toImage(raw: RawImage | undefined, alt: string): Image | null {
 	return {
 		src: url(Math.min(1200, width)),
 		srcset: widths.map((w) => `${url(w)} ${w}w`).join(', '),
-		// full size: every pixel there is, at high quality.
 		full: url(width, 92),
 		fullSrcset: widths.map((w) => `${url(w, 92)} ${w}w`).join(', '),
 		width,
@@ -407,7 +395,6 @@ function toWork(
 	};
 }
 
-/** numbers each work: 1.1, 1.2, 2.1 … and 1, 2, 3 … for its address. */
 function toChapters(
 	raw: { artist?: RawWork; works?: RawWork[] }[] | null | undefined,
 	exhibition: { number: number; title: string }
@@ -435,8 +422,6 @@ function toChapters(
 const textOr = (value: unknown, fallback: string) =>
 	typeof value === 'string' && value.trim() ? value : fallback;
 
-// a webstore piece that was in an exhibition keeps its place there (14, work 9,
-// "6.1"), so "see it there" and "ask about it" point at the right work.
 async function placings() {
 	const works = await sanitySource.works();
 	const bySlug = new Map(works.filter((w) => w.store).map((w) => [w.store!.slug, w]));
@@ -449,10 +434,7 @@ async function placings() {
 	};
 }
 
-// ------------------------------------------------------------------- source
-
 export const sanitySource: ContentSource = {
-	// in preview, "show it as on opening day" moves the clock.
 	now: () => {
 		const asOf = preview()?.asOf;
 		return asOf ? new Date(asOf) : new Date();

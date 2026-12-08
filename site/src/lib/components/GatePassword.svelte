@@ -1,9 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 
-	// "enter with password", bottom right. a click turns the words into a field in the same
-	// place (nothing else moves); return sends it. the right password reloads into the site,
-	// a wrong one says so where the words were. without javascript it's a link to /enter.
 	let { to }: { to: string } = $props();
 
 	const href = $derived(to === '/' ? '/enter' : `/enter?to=${encodeURIComponent(to)}`);
@@ -97,7 +94,6 @@
 	.gate-pass__open:hover {
 		text-decoration: underline;
 	}
-	/* the field takes the words' place exactly: same line, same type, a hairline under it. */
 	.gate-pass__field {
 		box-sizing: border-box;
 		width: 122px;
@@ -122,7 +118,6 @@
 	.gate-pass__wrong {
 		color: var(--black);
 	}
-	/* phones zoom into fields set smaller than 16px: set it at 16 and draw it at 13. */
 	@media (pointer: coarse) {
 		.gate-pass__field {
 			width: calc(122px / 0.8125);

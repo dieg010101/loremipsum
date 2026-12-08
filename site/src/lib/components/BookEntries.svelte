@@ -8,8 +8,6 @@
 
 	type Props = { exhibition: number; entries: BookEntry[]; dates?: boolean };
 	let { exhibition, entries, dates = false }: Props = $props();
-
-	// what this browser signed: only you see "you", and only you can take it down.
 	let signed: Signed[] = $state([]);
 	let removed: string[] = $state([]);
 	onMount(() => (signed = readSigned(exhibition)));

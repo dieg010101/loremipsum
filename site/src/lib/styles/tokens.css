@@ -1,14 +1,10 @@
-/* the whole visual system: white, black, one link blue, one typeface, an 8px
-   margin and a six-column grid. nothing animates. */
-
 :root {
 	--white: #ffffff;
 	--black: #000000;
 	--link: #0000ee;
-	--error: #ee0000; /* errors only: a link never turns red. */
+	--error: #ee0000;
 	--highlight: #ffff66;
 
-	/* the old grey button and the sunken field. */
 	--button: #dfdfdf;
 	--button-hover: #ededed;
 	--button-pressed: #cccccc;
@@ -20,27 +16,26 @@
 	--font: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	--mono: 'Courier New', Courier, monospace;
 
-	/* text: size / line height. */
 	--text: 13px;
 	--text-lh: 18px;
 	--small: 11px;
 	--small-lh: 14px;
-	--read: 17px; /* essays */
+	--read: 17px;
 	--read-lh: 26px;
-	--lead: 22px; /* the exhibition text */
+	--lead: 22px;
 	--lead-lh: 30px;
-	--sub: 32px; /* the visitors' book, sent, about */
+	--sub: 32px;
 	--sub-lh: 36px;
-	--name: 56px; /* artist names, page titles */
+	--name: 56px;
 	--name-lh: 56px;
-	--title: 104px; /* exhibition titles */
+	--title: 104px;
 	--title-lh: 100px;
-	--statement: 44px; /* the home page */
+	--statement: 44px;
 	--statement-lh: 50px;
 
 	--margin: 8px;
 	--gutter: 8px;
-	--header: 96px; /* where the page starts, under the now line */
+	--header: 96px;
 	--footer-gap: 120px;
 }
 
@@ -58,13 +53,12 @@
 		--name-lh: 36px;
 		--title: 44px;
 		--title-lh: 46px;
-		--statement: 20px; /* the phone lead: home, about, calendar, privacy */
+		--statement: 20px;
 		--statement-lh: 28px;
-		--header: 122px; /* the name, the five links on one line, the now lines */
+		--header: 122px;
 		--footer-gap: 54px;
 	}
 }
-/* narrower than the five links: "about" goes to a second line, so the page starts one lower. */
 @media (max-width: 339px) {
 	:root {
 		--header: 143px;

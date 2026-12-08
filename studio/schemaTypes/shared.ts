@@ -1,7 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
-// what the site can show of rich text: italics, bold and links. nothing else, so
-// nothing reaches the page that the design doesn't have.
 const marks = {
   decorators: [
     {title: 'Italic', value: 'em'},
@@ -25,7 +23,6 @@ const marks = {
   ],
 }
 
-/** paragraphs of text: no headings, no lists. */
 export const richText = defineType({
   name: 'richText',
   title: 'Text',
@@ -33,7 +30,6 @@ export const richText = defineType({
   of: [defineArrayMember({type: 'block', styles: [], lists: [], marks})],
 })
 
-/** a paragraph with an optional sidenote, for essays. */
 export const noted = defineType({
   name: 'noted',
   title: 'Paragraph',
@@ -56,10 +52,8 @@ export const noted = defineType({
   },
 })
 
-// below this many pixels on the long side, "full size" looks soft on a large screen.
 const SHARP = 2400
 
-/** an image of a work, with what it shows for people who can't see it. */
 export const artImage = defineType({
   name: 'artImage',
   title: 'Image',
@@ -67,7 +61,6 @@ export const artImage = defineType({
   description:
     'Upload the largest file you have (jpg, png, webp or tiff). It is never cropped; the site makes every smaller size.',
   options: {hotspot: false, metadata: ['palette', 'lqip'], accept: 'image/jpeg,image/png,image/webp,image/tiff,image/avif'},
-  // a gentle nudge, never a block: a small file still publishes.
   validation: (r) =>
     r.custom(async (value, {getClient}) => {
       const ref = (value as {asset?: {_ref?: string}} | undefined)?.asset?._ref
@@ -96,28 +89,21 @@ export const artImage = defineType({
   ],
 })
 
-/**
- * required, but only when the work is in this medium. the other media's fields are
- * hidden, and never block publishing.
- */
 export const requiredFor =
   (medium: string, message: string) =>
   (value: unknown, {document}: {document?: Record<string, unknown>}) =>
     document?.medium !== medium || isFilled(value) ? true : message
 
-/** a value that's really there: not empty, and a file field with its file still in it. */
 function isFilled(value: unknown) {
   if (value === undefined || value === null || value === '') return false
   if (Array.isArray(value)) return value.length > 0
   if (typeof value === 'object' && '_type' in value && !('asset' in value)) {
-    // an image or file whose upload was removed keeps its _type and nothing else.
     const type = (value as {_type: string})._type
     if (type === 'pagedFile' || type === 'artImage' || type === 'file' || type === 'image') return false
   }
   return true
 }
 
-/** "@name", "name" or "https://instagram.com/name": all fine; the site makes the link. */
 export const instagramHandle = (value: unknown) => {
   if (!value || typeof value !== 'string') return true
   const v = value.trim()
@@ -126,7 +112,6 @@ export const instagramHandle = (value: unknown) => {
   return 'Write the handle ("loremipsum") or paste the profile’s address.'
 }
 
-/** a file, and how many pages it has when that's worth saying ("a pdf, 41 pages"). */
 export const pagedFile = defineType({
   name: 'pagedFile',
   title: 'File',

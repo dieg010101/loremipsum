@@ -51,7 +51,6 @@ export const load: PageServerLoad = async ({ url }) => {
 		message: intent ? MESSAGES[intent] : '',
 		aside: settings.contactAside,
 		current: current ? `/exhibitions/${current.number}` : '/exhibitions',
-		// PUBLIC_ variables only exist in the public module, never the private one.
 		turnstile: publicEnv.PUBLIC_TURNSTILE_SITE_KEY || null,
 		title: 'contact',
 		description: 'ask about a work, an exhibition, a submission or anything else.'

@@ -1,10 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
-	// the password page, drawn like the instagram post: the bow, two dotted cords (shortened
-	// from figma's R3) and the hairline card they hold, as one 1-bit picture. the card is
-	// R3's own height. the words on the card are real text laid over it. everything (picture, type, spacing) is measured in
-	// the picture's own pixels times --s (1 everywhere for now), so it all scales together.
 	let { children, corner }: { children: Snippet; corner?: Snippet } = $props();
 </script>
 
@@ -27,9 +23,8 @@
 
 <style>
 	.gate {
-		/* the picture is 336×416; its card is the box at 7,200, 317×201. */
 		--s: 1;
-		--drop: 0.4; /* how much of the spare height sits above the bow */
+		--drop: 0.4;
 
 		position: relative;
 		min-height: 100vh;
@@ -48,14 +43,12 @@
 		position: relative;
 		width: calc(336px * var(--s));
 		max-width: 100%;
-		/* the card's type grows with the picture. */
 		font-size: calc(13px * var(--s));
 	}
 	.gate__picture {
 		display: block;
 		width: 100%;
 		height: auto;
-		/* every dot stays a dot on a sharper screen. */
 		image-rendering: pixelated;
 		user-select: none;
 	}
@@ -69,7 +62,6 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		/* clear of the grommets. */
 		padding: calc(36px * var(--s)) calc(18px * var(--s)) calc(12px * var(--s));
 		text-align: left;
 	}
@@ -81,7 +73,6 @@
 		line-height: 16px;
 	}
 
-	/* a big window: the picture at its own size, a little nearer the middle. */
 	@media (min-width: 760px) {
 		.gate {
 			--drop: 0.45;

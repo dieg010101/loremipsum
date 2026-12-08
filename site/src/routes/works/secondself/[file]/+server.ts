@@ -1,7 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
-// Bundle these files into the server so Cloudflare serves them through the gallery gate.
 const directory = '/artworks/secondself/';
 const files = import.meta.glob<string>('/artworks/secondself/*.{html,js}', {
 	eager: true,
@@ -10,8 +9,6 @@ const files = import.meta.glob<string>('/artworks/secondself/*.{html,js}', {
 });
 
 async function htmlPage(file: string) {
-	// A sandboxed frame can load the page with the viewer's session, then lose
-	// access to its scripts. Bundle the local scripts into that same response.
 	const body = files[directory + file]
 		.replaceAll('\r\n', '\n')
 		.replace(/<script src="([\w-]+\.js)"><\/script>/g, (_tag, name) => {

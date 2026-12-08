@@ -49,7 +49,9 @@
 						{formatDate(e.opens)} at {formatTime(e.opens)}.<br /><a
 							href={googleEventHref(e, link, e.credit)}
 							rel="noopener">add to google calendar</a
-						>{DOT}<a href="/exhibitions/{e.number}/calendar.ics">add to any other (.ics)</a>
+						>{DOT}<a href="/exhibitions/{e.number}/calendar.ics" data-sveltekit-reload
+							>add to any other (.ics)</a
+						>
 					</p>
 				{/each}
 			</dd>

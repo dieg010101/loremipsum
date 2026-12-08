@@ -198,7 +198,6 @@
 					autocomplete="off"
 					aria-hidden="true"
 				/>
-				<!-- like the visitors' book: the check only shows itself when it needs a click. -->
 				{#if data.turnstile}<Turnstile
 						sitekey={data.turnstile}
 						reset={checks}

@@ -1,7 +1,3 @@
-// the demo content: every word and image of the v3 figma, as data. the site runs on
-// it while DEMO_CONTENT=true, so it can be built and checked before the real
-// exhibitions are in sanity. the images are placeholders and must never go live.
-
 import { rich } from '$lib/rich';
 import type {
 	BookEntry,
@@ -20,7 +16,6 @@ import type {
 } from '$lib/types';
 import { IMAGES } from './images';
 
-/** the demo's clock: the figma was drawn on 6 november 2026, day 6 of 30. */
 export const DEMO_NOW = '2026-11-06T12:00:00+01:00';
 export const UPDATED = '2026-11-06T09:00:00+01:00';
 
@@ -55,7 +50,6 @@ type WorkInput = Partial<Work> & {
 	sale: Sale;
 };
 
-/** a chapter: one artist and their works, numbered 1.1, 1.2 … */
 function chapter(
 	exhibition: { number: number; title: string },
 	artist: Chapter['artist'],
@@ -93,7 +87,6 @@ function chapter(
 	};
 }
 
-/** builds the chapters of one exhibition, numbering works as it goes. */
 function chapters(
 	exhibition: { number: number; title: string },
 	list: [Chapter['artist'], WorkInput[]][]
@@ -138,8 +131,6 @@ function store(slug: string, s: Partial<StoreInfo> = {}): StoreInfo {
 	};
 }
 
-// ---------------------------------------------------------------- exhibition 14
-
 const E14 = { number: 14, title: 'thinking for way too long' };
 
 const ESSAY: Paragraph[] = [
@@ -154,7 +145,6 @@ const ESSAY: Paragraph[] = [
 	p(
 		'commodo consequat duis aute irure dolor, in reprehenderit in voluptate velit. esse cillum dolore eu fugiat nulla, pariatur excepteur sint occaecat cupidatat. non proident sunt in culpa qui officia deserunt mollit anim id est. laborum lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.'
 	),
-	// the rest of the essay, on the work's own page.
 	...Array.from({ length: 16 }, (_, i) =>
 		p(
 			[
@@ -474,8 +464,6 @@ const EXHIBITION_14: Exhibition = {
 	updated: UPDATED
 };
 
-// ------------------------------------------------- exhibition 15 (announced)
-
 const EXHIBITION_15: Exhibition = {
 	number: 15,
 	title: 'nemo enim ipsam',
@@ -502,8 +490,6 @@ const EXHIBITION_15: Exhibition = {
 	colophon: { translations: null, images: null, thanks: null, press: null },
 	updated: UPDATED
 };
-
-// --------------------------------------------- the earlier exhibitions, 1–13
 
 type Earlier = {
 	number: number;
@@ -665,13 +651,10 @@ function earlier(e: Earlier): Exhibition {
 
 export const EXHIBITIONS: Exhibition[] = [EXHIBITION_15, EXHIBITION_14, ...EARLIER.map(earlier)];
 
-/** how the list of exhibitions credits each one. */
 export const CREDITS: Record<number, string> = Object.fromEntries([
 	[15, 'duis aute, irure dolor, in reprehenderit'],
 	...EARLIER.map((e) => [e.number, e.credit])
 ]);
-
-// ----------------------------------------- webstore pieces not in a show
 
 function piece(
 	artistName: string,
@@ -785,8 +768,6 @@ export const STORE_ONLY: Work[] = [
 	)
 ];
 
-// --------------------------------------------------------------- visitors’ book
-
 const BOOK_LINES: [string, string | null, string | null, string][] = [
 	[
 		'lorem ipsum dolor sit amet consectetur, adipiscing.',
@@ -856,7 +837,6 @@ export const BOOK: Record<number, BookEntry[]> = {
 			city,
 			date
 		})),
-		// the older entries, back to opening day: 41 in all.
 		...Array.from({ length: 31 }, (_, i) => ({
 			id: `e14-old-${i}`,
 			line: OLDER_LINES[i % OLDER_LINES.length],
@@ -868,8 +848,6 @@ export const BOOK: Record<number, BookEntry[]> = {
 		}))
 	]
 };
-
-// ------------------------------------------------------------------ journal
 
 export const JOURNAL: JournalEntry[] = [
 	{
@@ -990,8 +968,6 @@ export function journalPost(entry: JournalEntry): JournalPost {
 		paragraphs: POST_PARAGRAPHS
 	};
 }
-
-// --------------------------------------------------------- about, privacy
 
 export const ABOUT: Page = {
 	intro: rich(

@@ -12,7 +12,6 @@ import {
 	timeline
 } from './format';
 
-// the demo clock: day 6 of exhibition 14.
 const NOW = new Date('2026-11-06T12:00:00+01:00');
 const e14 = { opens: '2026-11-01T10:00:00+01:00', newFor: 30 };
 
@@ -34,7 +33,6 @@ describe('the now line', () => {
 		expect(nextLabel(null, NOW)).toBe('not announced yet');
 	});
 	it('counts days in paris, not utc', () => {
-		// 00:30 in paris on the 2nd is still the 1st in utc.
 		expect(dayStatus(e14, new Date('2026-11-02T00:30:00+01:00'))).toBe('day 2 of 30');
 	});
 });

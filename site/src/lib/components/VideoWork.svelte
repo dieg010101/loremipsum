@@ -8,8 +8,6 @@
 	import Tape from './Tape.svelte';
 	import { claim, position, release } from '$lib/media-session';
 
-	// never autoplays; sound starts off. the controls are text, and the tape under the
-	// picture is the same as a sound work's: click along it, or ← → home end.
 	let {
 		video,
 		poster,
@@ -31,15 +29,10 @@
 	let failed = $state(false);
 	let subtitle: string | null = $state(null);
 
-	// some files (streams, recordings) report an infinite duration: trust the label then.
 	const total = $derived(Number.isFinite(duration) && duration > 0 ? duration : video.duration);
 	const ratio = $derived(poster ? poster.width / poster.height : 16 / 9);
 	const type = $derived(video.download ? extension(video.download.url, 'mp4') : 'mp4');
 
-	// subtitles from another site (sanity's cdn) only load into a video marked
-	// crossorigin, and that mark would make the video itself depend on the cdn's
-	// permission for this address. so they're fetched as text and handed over from
-	// here: at worst the subtitles are missing, never the video.
 	let sources: Record<string, string> = $state({});
 	onMount(() => {
 		const made: string[] = [];
@@ -83,7 +76,6 @@
 			track.mode = track.language === subtitle ? 'showing' : 'disabled';
 	}
 
-	// the screen's own full screen. iphones only offer it on the video itself.
 	type Webkit = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 	function fullscreen() {
 		const video = element as Webkit | undefined;
@@ -93,7 +85,6 @@
 		else video.webkitEnterFullscreen?.();
 	}
 
-	// our controls are text beside the video, so full screen gets the browser's own.
 	let full = $state(false);
 	const onfullscreenchange = () => (full = document.fullscreenElement === element);
 

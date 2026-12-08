@@ -89,14 +89,12 @@
 	.colophon__page {
 		grid-column: 6;
 	}
-	/* this click copies, it doesn't go anywhere: the arrow with the plus. */
 	.cite__copy {
 		cursor: copy;
 	}
 	.cite__code {
 		white-space: pre-wrap;
 	}
-	/* the style showing: bold black, like where you are in a menu. */
 	.cite__style[aria-pressed='true'] {
 		font-weight: 700;
 		color: var(--black);
@@ -128,7 +126,6 @@
 		font-family: var(--mono);
 	}
 
-	/* the contact sheet, on phones. */
 	.sheet {
 		display: flex;
 		flex-wrap: wrap;
@@ -152,7 +149,6 @@
 		.exhibition__kicker {
 			padding-inline: var(--margin);
 		}
-		/* without the kicker, the title starts where every page title starts. */
 		.exhibition__title {
 			margin-top: 0;
 		}

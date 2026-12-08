@@ -4,7 +4,6 @@
 	import { sp } from '$lib/spaces';
 	import { workKey } from '$lib/work';
 
-	// the facts a registrar wants, in a fixed-width table.
 	type Props = { work: Work; onclose?: () => void; title?: HTMLElement };
 	let { work, onclose, title = $bindable() }: Props = $props();
 
@@ -37,7 +36,6 @@
 <h2 class="record__title" id="record-title" tabindex="-1" bind:this={title}>
 	<span class="strong">details for the record</span>{sp(3)}<a href="#work" onclick={close}>close</a>
 </h2>
-<!-- the one word that needs explaining has its long form on hover. -->
 <pre
 	class="record__table">{#each rows as [key, value], i (key)}{#if i}{'\n'}{/if}{#if key === 'sha-256'}<abbr
 				title="a fingerprint of the file: change one pixel and it changes">{key}</abbr

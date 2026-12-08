@@ -10,7 +10,6 @@
 		}
 	}
 
-	// the script is loaded once per visit, however many times the form is shown.
 	let loading: Promise<Api> | null = null;
 	function load(): Promise<Api> {
 		if (window.turnstile) return Promise.resolve(window.turnstile);
@@ -33,13 +32,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 
-	// cloudflare's check that you're a person, rendered by hand so it also appears
-	// after moving here from another page, and can be reset after each send (a
-	// token only works once).
 	type Props = {
 		sitekey: string;
 		reset?: number;
-		/** "interaction-only": nothing shows unless cloudflare needs to ask. */
 		appearance?: 'always' | 'interaction-only';
 	};
 	let { sitekey, reset = 0, appearance = 'always' }: Props = $props();

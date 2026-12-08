@@ -22,7 +22,6 @@
 		googleEventHref(e, `${page.url.origin}/exhibitions/${e.number}`, e.announcedWith)
 	);
 
-	// opening it puts the keyboard straight into the field.
 	async function ask() {
 		asking = !asking;
 		if (!asking) return;
@@ -45,7 +44,8 @@
 	</div>
 	<p class="announced__links">
 		add it to your calendar: <a href={google} rel="noopener">google</a>,
-		<a href="/exhibitions/{e.number}/calendar.ics">any other (.ics)</a>{DOT}<button
+		<a href="/exhibitions/{e.number}/calendar.ics" data-sveltekit-reload>any other (.ics)</a
+		>{DOT}<button
 			class="link-button"
 			type="button"
 			aria-expanded={asking}

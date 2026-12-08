@@ -2,15 +2,6 @@ import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import type { BookEntry } from '$lib/types';
 
-/**
- * what visitors send us lives in a google sheet, behind one apps script
- * (backend/lorem-ipsum.gs): the newsletter list, the visitors' book and the
- * contact archive. sanity keeps the art and the writing.
- *
- * BACKEND_URL is the script's web app address, BACKEND_SECRET its SECRET. in
- * development without them everything is kept in memory and printed instead.
- */
-
 type Actions = {
 	subscribe: { in: { email: string; list: string; page: string }; out: { already?: boolean } };
 	confirm: { in: { token: string }; out: { list: string; already?: boolean } };
@@ -56,17 +47,12 @@ export async function backend<A extends keyof Actions>(
 	}).catch((error) => {
 		throw new BackendError(error?.name === 'TimeoutError' ? 'timeout' : 'unreachable');
 	});
-	// apps script answers 200 for its own errors too: read what it says.
 	const out = res.ok ? await res.json().catch(() => null) : null;
 	if (!out) throw new BackendError(`http ${res.status}`);
 	if (out.error) throw new BackendError(String(out.error));
 	return out;
 }
 
-// ------------------------------------------------- the book, read for each page
-
-// approved lines change rarely and the script is slow to wake: each server keeps
-// them for a minute, and a slow answer never holds up the exhibition.
 const kept = new Map<number, { at: number; entries: BookEntry[] }>();
 const KEEP = 60_000;
 
@@ -83,7 +69,6 @@ export async function bookEntries(exhibition: number): Promise<BookEntry[]> {
 	}
 }
 
-/** a new line goes to the sheet, unapproved. */
 export async function signBook(
 	exhibition: number,
 	entry: { line: string; name: string | null; city: string | null },
@@ -93,7 +78,6 @@ export async function signBook(
 	return { id };
 }
 
-/** the writer takes their own line down. false if the token doesn't match. */
 export async function takeDownBook(id: string, tokenHash: string) {
 	try {
 		await backend('takedown', { id, tokenHash });
@@ -105,13 +89,10 @@ export async function takeDownBook(id: string, tokenHash: string) {
 	}
 }
 
-/** after a takedown, don't show the line from the minute's copy. */
 export function forgetBook(exhibition?: number) {
 	if (exhibition === undefined) kept.clear();
 	else kept.delete(exhibition);
 }
-
-// ------------------------------------------------- development, without a sheet
 
 type Row = BookEntry & { exhibition: number; tokenHash: string; approved: boolean };
 const rows: Row[] = [];
@@ -130,7 +111,6 @@ function memory(action: keyof Actions, payload: Record<string, unknown>): unknow
 		case 'sign': {
 			const id = crypto.randomUUID();
 			const p = payload as Actions['sign']['in'];
-			// in development a line goes up at once, so the page can be tried.
 			rows.push({
 				id,
 				line: p.line,

@@ -1,51 +1,3 @@
-/**
- * lorem ipsum: everything visitors send us, kept in one google sheet.
- *
- * sanity holds the art and the writing. this sheet holds what people send: the
- * newsletter list, the visitors' book and the contact messages. it is the archive,
- * it is where the book is approved (one tick per line), and the letters to the
- * list are sent from here, from your own gmail, for free.
- *
- * tabs (made by setup):
- *   newsletter  one row per address and list. "newsletter" is the letters; "exhibition-15"
- *               is "tell me when it opens". status: waiting → confirmed (or left).
- *   book        one row per line. tick "approved" and it shows on the site within a
- *               few minutes. untick to take it down again. nothing is ever deleted.
- *   contact     a copy of every message sent through the contact form.
- *
- * set up (about ten minutes, once):
- *   1. make a google sheet. extensions → apps script. paste this whole file in. save.
- *   2. project settings (the cog) → script properties → add:
- *        SECRET   a long random string. the site's BACKEND_SECRET is the same string.
- *        SITE     the site's address, e.g. https://loremipsum-49z.pages.dev (no slash at the end)
- *        NOTIFY   the address that gets "3 lines are waiting in the visitors' book".
- *   3. in the editor pick setup, press run, and allow what it asks (the sheet, sending
- *      email as you, and its own triggers).
- *   4. deploy → new deployment → type: web app. execute as: me. who has access: anyone.
- *      the web app address it gives you is the site's BACKEND_URL.
- *   after changing this file: deploy → manage deployments → edit → new version,
- *   so the address stays the same.
- *
- * sending a letter (menu "lorem ipsum" in the sheet):
- *   write the letter in gmail as a draft with its subject. plain text reads best.
- *   then "send a letter…", type the subject, and choose the list. it goes to every
- *   confirmed address on that list, as many a day as google allows (about 100 on a
- *   personal account, 1,500 on google workspace), and carries on by itself each day
- *   until everyone has it. "send a test to myself" first is a good habit.
- *
- * the site talks to this script with POST { action, secret, ... } as json:
- *   subscribe  { email, list, page }                    → { ok, already? }
- *   sign       { exhibition, line, name, city, tokenHash } → { ok, id }
- *   takedown   { id, tokenHash }                        → { ok }
- *   entries    { exhibition }                           → { ok, entries: [...] }
- *   contact    { name, email, about, work, message }    → { ok }
- *   confirm    { token }                              → { ok, list, already? }
- *   leave      { token }                              → { ok, list }
- * the links in the emails go to SITE/newsletter/confirm and /leave, which call those two.
- */
-
-// ------------------------------------------------------------------ the sheet
-
 const TABS = {
   newsletter: [
     "email",
@@ -70,7 +22,6 @@ const TABS = {
   ],
   contact: ["date", "name", "email", "about", "work", "message"],
 };
-// columns, counted from 1 as the sheet does.
 const N = {
   email: 1,
   list: 2,
@@ -103,14 +54,11 @@ function setup() {
     if (sheet.getLastRow() === 0) sheet.appendRow(TABS[name]);
     sheet.setFrozenRows(1);
   }
-  // no column of empty checkboxes here: an unticked box counts as a filled row, and new
-  // lines would land under the last one. each line gets its own box as it arrives.
 
-  // once a day: say if lines are waiting, and carry on sending a letter.
   for (const trigger of ScriptApp.getProjectTriggers())
     ScriptApp.deleteTrigger(trigger);
   ScriptApp.newTrigger("daily").timeBased().everyDays(1).atHour(9).create();
-  MailApp.getRemainingDailyQuota(); // asks for permission to send email.
+  MailApp.getRemainingDailyQuota();
 }
 
 function tab(name) {
@@ -118,7 +66,6 @@ function tab(name) {
   return book.getSheetByName(name) || book.insertSheet(name);
 }
 
-/** every row under the header, as arrays. */
 function rowsOf(sheet) {
   const last = sheet.getLastRow();
   if (last < 2) return [];
@@ -138,10 +85,7 @@ const clean = (value, max) =>
     .slice(0, max);
 const looksLikeEmail = (s) =>
   /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s) && s.length <= 254;
-// a sheet turns "=…" into a formula: keep what people type as text.
 const safe = (s) => (/^[=+\-@]/.test(s) ? `'${s}` : s);
-
-// ------------------------------------------------------------------ the site
 
 function doPost(event) {
   let body;
@@ -165,7 +109,6 @@ function doPost(event) {
   const action = actions[body.action];
   if (!action) return out({ error: "unknown action" });
 
-  // one at a time, so two quick clicks never make two rows.
   const lock = LockService.getScriptLock();
   if (body.action !== "entries" && !lock.tryLock(15000))
     return out({ error: "busy" });
@@ -179,11 +122,6 @@ function doPost(event) {
   }
 }
 
-/**
- * the links in the emails point at the site (SITE/newsletter/confirm?token=…), not at
- * this script: spam filters distrust script.google.com links. the site then asks this
- * script with the confirm and leave actions. links sent before that still work here.
- */
 function doGet(event) {
   const params = (event && event.parameter) || {};
   if (params.confirm) {
@@ -231,7 +169,6 @@ function leave(body) {
   return { ok: true, list: String(sheet.getRange(row, N.list).getValue()) };
 }
 
-/** where a link in an email goes: the site, or this script if SITE isn't set. */
 function link(kind, token) {
   const site = prop("SITE").replace(/\/+$/, "");
   return site
@@ -255,7 +192,6 @@ function subscribe(body) {
   if (at >= 0 && rows[at][N.status - 1] === "confirmed")
     return { ok: true, already: true };
 
-  // new, or waiting, or left before: (re)send the confirmation with a fresh token.
   const token = Utilities.getUuid();
   if (at >= 0) {
     sheet.getRange(at + 2, N.status).setValue("waiting");
@@ -302,7 +238,6 @@ function sign(body) {
   return { ok: true, id };
 }
 
-/** the writer takes their own line down: it leaves the site, and its words leave the sheet. */
 function takedown(body) {
   const sheet = tab("book");
   const rows = rowsOf(sheet);
@@ -317,7 +252,6 @@ function takedown(body) {
   return { ok: true };
 }
 
-/** the approved lines for one exhibition, newest first. */
 function entries(body) {
   const exhibition = Number(body.exhibition);
   return { ok: true, entries: approved()[exhibition] || [] };
@@ -335,9 +269,6 @@ function contact(body) {
   return { ok: true };
 }
 
-// --------------------------------------------------------------- the book
-
-/** every approved line, by exhibition. kept for a few minutes; any edit clears it. */
 function approved() {
   const cache = CacheService.getScriptCache();
   const hit = cache.get(CACHE_KEY);
@@ -365,7 +296,6 @@ function approved() {
   try {
     cache.put(CACHE_KEY, JSON.stringify(byExhibition), CACHE_SECONDS);
   } catch (error) {
-    // over the cache's 100 kb: read the sheet each time instead.
   }
   return byExhibition;
 }
@@ -376,13 +306,10 @@ function forget() {
   CacheService.getScriptCache().remove(CACHE_KEY);
 }
 
-/** ticking "approved" (or any edit to the book) shows on the site at the next look. */
 function onEdit(event) {
   if (event && event.range && event.range.getSheet().getName() === "book")
     forget();
 }
-
-// --------------------------------------------------------------- the mail
 
 function askToConfirm(email, list, token) {
   const site = prop("SITE").replace(/\/+$/, "") || "https://loremipsum.art";
@@ -390,7 +317,6 @@ function askToConfirm(email, list, token) {
     list === "newsletter"
       ? "our letters, about four a year"
       : `one email when exhibition ${list.replace("exhibition-", "")} opens`;
-  // one link, to our own site, in plain words: what spam filters trust most.
   MailApp.sendEmail({
     to: email,
     subject: "one click to finish signing up to lorem ipsum",
@@ -418,8 +344,6 @@ function page(message) {
       `<p>${message}</p><p><a href="${site}" style="color:#0000ee">back to lorem ipsum</a></p></body>`,
   ).setTitle("lorem ipsum");
 }
-
-// ------------------------------------------------------------- the letters
 
 function onOpen() {
   SpreadsheetApp.getUi()
@@ -487,7 +411,6 @@ function draftFor(subject) {
   );
 }
 
-/** confirmed addresses on the list that haven't had this letter. */
 function recipients(list, subject) {
   return rowsOf(tab("newsletter"))
     .map((r, i) => ({
@@ -503,7 +426,6 @@ function recipients(list, subject) {
     );
 }
 
-/** sends as many of the current letter as today allows. returns how many went. */
 function sendLetter() {
   const subject = prop("LETTER");
   const list = prop("LETTER_LIST") || "newsletter";
@@ -512,7 +434,6 @@ function sendLetter() {
   if (!draft) return 0;
 
   const sheet = tab("newsletter");
-  // keep a few for confirmation emails today.
   const room = Math.max(0, MailApp.getRemainingDailyQuota() - 5);
   const batch = recipients(list, subject).slice(0, room);
   for (const r of batch) {
@@ -524,7 +445,6 @@ function sendLetter() {
   return batch.length;
 }
 
-/** one copy of the draft, to one person, with their own way to leave. */
 function deliver(draft, to, leave) {
   const message = draft.getMessage();
   const footer = `\n\n-- \nlorem ipsum art group\nto stop getting these letters: ${leave}`;
@@ -539,7 +459,6 @@ function deliver(draft, to, leave) {
   );
 }
 
-/** the daily trigger: carry on with a letter, then say if lines are waiting. */
 function daily() {
   sendLetter();
   const waiting = rowsOf(tab("book")).filter(

@@ -11,7 +11,6 @@ export const escapeHtml = (s = '') =>
 
 type Mail = { to: string; subject: string; text: string; replyTo?: string };
 
-/** sends one email through resend. in dev without a key, it's printed instead. */
 export async function sendMail({ to, subject, text, replyTo }: Mail) {
 	if (!env.RESEND_API_KEY || !env.CONTACT_FROM) {
 		if (dev) {
@@ -35,7 +34,6 @@ export async function sendMail({ to, subject, text, replyTo }: Mail) {
 	if (!res.ok) throw new Error(`resend ${res.status}: ${await res.text()}`);
 }
 
-/** cloudflare turnstile, when it's switched on. */
 export async function verifyTurnstile(token: string | null, ip?: string) {
 	if (!env.TURNSTILE_SECRET_KEY) return true;
 	if (!token) return false;

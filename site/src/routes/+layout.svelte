@@ -69,7 +69,6 @@
 </svelte:head>
 
 {#if page.data.bare}
-	<!-- the password page: only the card. -->
 	{@render children()}
 {:else}
 	<a class="visually-hidden skip" href="#main">skip to the page</a>
